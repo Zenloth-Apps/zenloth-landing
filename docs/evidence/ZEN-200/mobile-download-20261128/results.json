@@ -1,0 +1,327 @@
+{
+  "status": "passed",
+  "syntheticPublicAvailability": true,
+  "nativeStorefrontOrSafariRenderingClaimed": false,
+  "results": [
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 320,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 320,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 320,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 320,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 393,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 393,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 393,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 393,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 768,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 768,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 768,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 768,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 1440,
+      "javaScriptEnabled": false,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 320,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 320,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 320,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 320,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 393,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 393,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 393,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 393,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 768,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 768,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 768,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 768,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/",
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/info.html",
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/",
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    },
+    {
+      "surface": "landing",
+      "path": "/en/info.html",
+      "width": 1440,
+      "javaScriptEnabled": true,
+      "originalLocalizedBadges": true,
+      "target44": true,
+      "noOverflow": true,
+      "errors": []
+    }
+  ]
+}

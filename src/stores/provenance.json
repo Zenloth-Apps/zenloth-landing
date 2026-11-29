@@ -1,0 +1,34 @@
+[
+  {
+    "file": "app-store-en.svg",
+    "url": "https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg",
+    "http": "200",
+    "valid": true,
+    "bytes": 10804,
+    "sha256": "a26fc5b38380272c92e9019a2eb8b45542a66814b3e2b203772db8904b9fb99f"
+  },
+  {
+    "file": "app-store-es.svg",
+    "url": "https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/es-es?size=250x83",
+    "http": "200",
+    "valid": true,
+    "bytes": 11355,
+    "sha256": "e4d7c2c1606454536482735c96b933b04ea86a2e72701b3319ae1f3a369b0479"
+  },
+  {
+    "file": "google-play-en.png",
+    "url": "https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png",
+    "http": "200",
+    "valid": true,
+    "bytes": 4904,
+    "sha256": "f72611e2df8e88204009fd896d05d5e8e83c77009c63943bbffa169559934849"
+  },
+  {
+    "file": "google-play-es.png",
+    "url": "https://play.google.com/intl/en_us/badges/static/images/badges/es_badge_web_generic.png",
+    "http": "200",
+    "valid": true,
+    "bytes": 17434,
+    "sha256": "de3f8a494fd6d672e53a700d081e5a2fe37bb480d6848610a1e6c8beb5ba4724"
+  }
+]
