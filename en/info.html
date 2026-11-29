@@ -112,6 +112,14 @@ footer{background:#030d08;border-top:1px solid var(--bd);padding:64px 0 32px;pos
 .btn-ck.ok{background:var(--esm);color:#04240f;border-color:transparent}.btn-ck.ok:hover{transform:translateY(-1px)}
 .cklink{color:var(--mut);font-size:12.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media(max-width:560px){.cookiebar{flex-direction:column;align-items:stretch}.cookiebtns{justify-content:flex-end}}
+
+/* Official store artwork; public availability is controlled at build time. */
+.store-badges{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+.store-badges:empty{display:none}
+.store-badge{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px;flex:none;border-radius:6px}
+.store-badge img{display:block;height:48px;width:auto;max-width:100%;object-fit:contain}
+.store-badge--google img{height:72px}
+.store-badge:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style><title>Zenloth — Information center</title><meta name="description" content="Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information.">
 <link rel="canonical" href="https://info.zenloth.tech/en/info.html"><link rel="alternate" hreflang="es" href="https://info.zenloth.tech/info.html"><link rel="alternate" hreflang="en" href="https://info.zenloth.tech/en/info.html"><link rel="alternate" hreflang="x-default" href="https://info.zenloth.tech/info.html">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zenloth"><meta property="og:title" content="Zenloth — Information center"><meta property="og:description" content="Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information."><meta property="og:url" content="https://info.zenloth.tech/en/info.html"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://info.zenloth.tech/src/story/05_walk_black_clean-lg.jpg">
@@ -242,6 +250,7 @@ footer{background:#030d08;border-top:1px solid var(--bd);padding:64px 0 32px;pos
       <div>
         <img class="logo" src="/src/logo/zenloth-lockup-white.png" alt="Zenloth">
         <p class="fabout" data-es="Bienestar financiero con la calma de Costa Rica. Hecho para tu ritmo." data-en="Financial wellness with the calm of Costa Rica. Made for your pace.">Financial wellness with the calm of Costa Rica. Made for your pace.</p>
+        <div class="store-badges" data-store-badges=""></div>
       </div>
       <div class="fcol"><h4 data-es="Producto" data-en="Product">Product</h4><a href="/#features" data-es="Funciones" data-en="Features">Features</a><a href="/#pricing" data-es="Precios" data-en="Pricing">Pricing</a><a href="#seguridad" data-es="Seguridad" data-en="Security">Security</a><a href="#acceso-web" data-es="Acceso web" data-en="Web app">Web app</a></div>
       <div class="fcol"><h4 data-es="Compañía" data-en="Company">Company</h4><a href="#sobre-nosotros" data-es="Sobre nosotros" data-en="About">About</a><a href="#comunidad" data-es="Comunidad" data-en="Community">Community</a><a href="#blog">Blog</a><a href="#contacto" data-es="Contacto" data-en="Contact">Contact</a></div>

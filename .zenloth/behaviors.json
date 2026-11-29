@@ -339,6 +339,35 @@
         "verdict": "blocked",
         "notes": "Six isolated actual-page Chromium checks passed in EN/ES with no page errors. Board validation publication rejects zenloth-landing as unsupported; registry remains documented. Lovable rollout belongs to Eduardo."
       }
+    },
+    "BEH-public-store-badges": {
+      "flow": null,
+      "promise": "Visitors can reach publicly available native Zenloth apps through original localized store badges without JavaScript.",
+      "trigger": "ZEN-200: Eduardo approved web changes on 28 November 2026.",
+      "expected": [
+        "Enabled stores use fixed official HTTPS links, Apple first, with original EN/ES artwork on Home and information pages.",
+        "Unpublished stores are not advertised; each public availability switch defaults false.",
+        "Keyboard focus, 44px links and no horizontal overflow work at phone/tablet/desktop widths."
+      ],
+      "invariants": [
+        "Preserve existing web, language, legal, prices and crawler behavior.",
+        "No tracking, provider, payment, dependency or production activation."
+      ],
+      "code": [
+        "scripts/mobile-stores.mjs",
+        "scripts/build-public-pages.mjs",
+        "index.html",
+        "info.html",
+        "en/index.html",
+        "en/info.html",
+        "src/stores/"
+      ],
+      "tests": [
+        "scripts/public-pages.test.mjs",
+        "docs/evidence/ZEN-200/mobile-download-20261128/results.json"
+      ],
+      "status": "documented",
+      "last_validation": null
     }
   }
 }
