@@ -10,7 +10,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # The locked Playwright 1.60 browser installer supports Ubuntu 24.04.
+    # Keep browser validation off the moving latest image (now Ubuntu 26.04).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
