@@ -23,7 +23,10 @@ try {
    for(const image of await page.locator('img[src^="/src/rebrand/"]').all()) assert.equal((await page.request.get(origin+await image.getAttribute('src'))).status(),200);
    assert.equal((await page.request.get(origin+'/src/rebrand/docs/Zenloth-Pitch-Deck-Angel.pdf')).status(),200);
    if(width===390){await page.locator('.mobile-nav summary').click();assert.equal(await page.locator('.mobile-nav a:visible').count(),5);}
-   await page.locator('#lang').focus();await page.keyboard.press('Enter');await page.waitForURL(origin+(path==='/'?'/en/':'/'));
+   const switcher=page.locator('nav #lang2');assert.ok(await switcher.isVisible());assert.equal(await switcher.getAttribute('href'),path==='/'?'/en/':'/');
+   const bounds=await switcher.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width,'header language switch is visible and at least 44px');
+   assert.equal(await page.locator('footer #lang').getAttribute('href'),path==='/'?'/en/':'/');
+   await switcher.focus();await page.keyboard.press('Enter');await page.waitForURL(origin+(path==='/'?'/en/':'/'));
   }
   assert.deepEqual(errors,[]);await context.close();
  }
