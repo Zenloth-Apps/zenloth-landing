@@ -2,6 +2,33 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'parse5';
+import { renderStoreBadges } from './mobile-stores.mjs';
+import { createHash } from 'node:crypto';
+
+test('unpublished native stores are not advertised in any generated locale', () => {
+ for (const file of ['index.html','info.html','en/index.html','en/info.html']) {
+  const html=readFileSync(file,'utf8');
+  assert.match(html,/data-store-badges/);
+  assert.doesNotMatch(html,/href="https:\/\/(?:apps\.apple\.com|play\.google\.com)/);
+ }
+});
+
+test('enabled stores have original localized art and fixed destinations in Apple-first order', () => {
+ for (const language of ['es','en']) {
+  const html=renderStoreBadges(language,{ios:true,android:true});
+  assert.match(html,/href="https:\/\/apps\.apple\.com\/app\/id6820830796"/);
+  assert.match(html,/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.zenloth\.app"/);
+  assert.ok(html.indexOf('apps.apple.com')<html.indexOf('play.google.com'));
+  assert.ok(html.includes(`app-store-${language}.svg`)&&html.includes(`google-play-${language}.png`));
+  assert.doesNotMatch(html,/app-argument|target=|utm_|onclick=/);
+ }
+ assert.equal(renderStoreBadges('es',{ios:false,android:false}),'');
+ assert.doesNotMatch(renderStoreBadges('en',{ios:false,android:true}),/apps\.apple\.com/);
+ assert.doesNotMatch(renderStoreBadges('en',{ios:true,android:false}),/play\.google\.com/);
+ for (const asset of JSON.parse(readFileSync('src/stores/provenance.json','utf8'))) {
+  assert.equal(createHash('sha256').update(readFileSync('src/stores/'+asset.file)).digest('hex'),asset.sha256,'Vendor artwork must stay unmodified');
+ }
+});
 for (const path of ['index.html','info.html','en/index.html','en/info.html']) test(path + ' public metadata and links', () => {
  const html=readFileSync(path,'utf8'), nodes=[];
  function visit(node){nodes.push(node);for(const child of node.childNodes||[])visit(child)} visit(parse(html));

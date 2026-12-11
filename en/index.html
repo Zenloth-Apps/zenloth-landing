@@ -409,6 +409,14 @@ body:not(.cinema-ready) .ztyping{display:none}
   body:not(.nav-ready) .navlinks{position:static;max-height:none;width:100%;margin-top:12px}
 }
 
+
+/* Official store artwork; public availability is controlled at build time. */
+.store-badges{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+.store-badges:empty{display:none}
+.store-badge{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:4px;flex:none;border-radius:6px}
+.store-badge img{display:block;height:48px;width:auto;max-width:100%;object-fit:contain}
+.store-badge--google img{height:72px}
+.store-badge:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style><title>Zenloth — Finance with calm</title><meta name="description" content="Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information.">
 <link rel="canonical" href="https://info.zenloth.tech/en/"><link rel="alternate" hreflang="es" href="https://info.zenloth.tech/"><link rel="alternate" hreflang="en" href="https://info.zenloth.tech/en/"><link rel="alternate" hreflang="x-default" href="https://info.zenloth.tech/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zenloth"><meta property="og:title" content="Zenloth — Finance with calm"><meta property="og:description" content="Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information."><meta property="og:url" content="https://info.zenloth.tech/en/"><meta property="og:locale" content="en_US"><meta property="og:image" content="https://info.zenloth.tech/src/story/05_walk_black_clean-lg.jpg">
@@ -749,6 +757,7 @@ body:not(.cinema-ready) .ztyping{display:none}
       <div>
         <img class="logo" src="/src/logo/zenloth-lockup-white.png" alt="Zenloth" loading="lazy" decoding="async">
         <p class="fabout" data-es="Bienestar financiero con la calma de Costa Rica. Hecho para tu ritmo." data-en="Financial wellness with the calm of Costa Rica. Made for your pace.">Financial wellness with the calm of Costa Rica. Made for your pace.</p>
+        <div class="store-badges" data-store-badges=""></div>
       </div>
       <div class="fcol"><h4 data-es="Producto" data-en="Product">Product</h4><a href="#features" data-es="Funciones" data-en="Features">Features</a><a href="#pricing" data-es="Precios" data-en="Pricing">Pricing</a><a href="/en/info.html#seguridad" data-es="Seguridad" data-en="Security">Security</a><a href="/en/info.html#acceso-web" data-es="Acceso web" data-en="Web app">Web app</a></div>
       <div class="fcol"><h4 data-es="Compañía" data-en="Company">Company</h4><a href="/en/info.html#sobre-nosotros" data-es="Sobre nosotros" data-en="About">About</a><a href="/en/info.html#comunidad" data-es="Comunidad" data-en="Community">Community</a><a href="/en/info.html#blog">Blog</a><a href="/en/info.html#contacto" data-es="Contacto" data-en="Contact">Contact</a></div>

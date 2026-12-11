@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse, parseFragment, serialize } from 'parse5';
+import { renderStoreBadges } from './mobile-stores.mjs';
 const base = 'https://info.zenloth.tech';
 const routes = [];
 function walk(node, fn) { fn(node); for (const child of [...node.childNodes || []]) walk(child, fn); }
@@ -32,6 +33,7 @@ for (const file of ['index.html', 'info.html']) {
       if (node.tagName === 'head') head = node;
       if (!node.attrs) return;
       if (node.tagName === 'html') attribute(node, 'lang', lang);
+      if (attribute(node, 'data-store-badges') !== undefined) node.childNodes = fragment(renderStoreBadges(lang), node);
       const translated = attribute(node, 'data-' + lang);
       if (translated !== undefined) node.childNodes = fragment(translated, node);
       for (const attr of node.attrs) {
