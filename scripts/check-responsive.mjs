@@ -11,6 +11,7 @@ try{
  for(const [path,lang] of [['/','es'],['/en/','en']]) for(const [width,height] of [[320,812],[390,844],[812,375],[1440,1000]]){
   const context=await browser.newContext({viewport:{width,height},reducedMotion:'reduce'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(origin+path,{waitUntil:'load'});assert.equal(await page.locator('html').getAttribute('lang'),lang);
+  const switcher=page.locator('nav #lang2'),switchBounds=await switcher.boundingBox();assert.ok(await switcher.isVisible()&&switchBounds.width>=44&&switchBounds.height>=44&&switchBounds.x>=0&&switchBounds.x+switchBounds.width<=width,'header language switch fits and remains visible');
   for(const id of ['zenny','soluciones','organizaciones','proximamente','contacto']) {const target=page.locator('#'+id);await target.scrollIntoViewIfNeeded();assert.ok(await target.isVisible());}
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'no horizontal document overflow');
   if(width<=980){await page.locator('.mobile-nav summary').click();assert.equal(await page.locator('.mobile-nav a:visible').count(),5);await page.locator('.mobile-nav a[href="#contacto"]').click();assert.ok(page.url().endsWith('#contacto'));}
