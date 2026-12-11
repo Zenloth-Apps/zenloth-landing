@@ -17,18 +17,23 @@ function fragment(html, parent) {
   return nodes;
 }
 for (const file of ['index.html', 'info.html']) {
-  const source = readFileSync(file, 'utf8').replaceAll("'src/", "'/src/");
   for (const lang of ['es', 'en']) {
+    const sourceFile = file === 'index.html' && lang === 'en' ? 'templates/index.en.html' : file;
+    const source = readFileSync(sourceFile, 'utf8').replaceAll("'src/", "'/src/");
     const doc = parse(source); let head;
     const path = `${lang === 'en' ? '/en/' : '/'}${file === 'index.html' ? '' : file}`;
     const esPath = file === 'index.html' ? '/' : '/info.html';
     const enPath = '/en' + esPath;
     const title = file === 'index.html'
-      ? lang === 'es' ? 'Zenloth — Finanzas con calma' : 'Zenloth — Finance with calm'
+      ? lang === 'es' ? 'Zenloth — Bienestar financiero' : 'Zenloth — Financial well-being'
       : lang === 'es' ? 'Zenloth — Centro de información' : 'Zenloth — Information center';
-    const description = lang === 'es'
-      ? 'Conocé Zenloth: organizá tu presupuesto y tus metas financieras con Zenny. Consultá nuestros documentos oficiales y opciones de contacto.'
-      : 'Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information.';
+    const description = file === 'index.html'
+      ? (lang === 'es'
+        ? 'Zenloth: bienestar financiero con IA y psicología del dinero para personas, empresas y asociaciones en Latinoamérica.'
+        : 'Zenloth: financial well-being with AI and money psychology for people, companies and associations across Latin America.')
+      : (lang === 'es'
+        ? 'Conocé Zenloth: organizá tu presupuesto y tus metas financieras con Zenny. Consultá nuestros documentos oficiales y opciones de contacto.'
+        : 'Meet Zenloth: organize your budget and financial goals with Zenny. Read our official documents and find contact information.');
     walk(doc, (node) => {
       if (node.tagName === 'head') head = node;
       if (!node.attrs) return;
