@@ -99,3 +99,14 @@ test('both landing locales use the new design and all local rebrand assets exist
   }
  }
 });
+
+test('page typography and icons load from bundled assets in the preview export', () => {
+ for (const file of ['index.html','en/index.html','info.html','en/info.html']) {
+  const html=readFileSync(file,'utf8');
+  assert.doesNotMatch(html,/fonts\.googleapis\.com|cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont/);
+  const fonts=[...html.matchAll(/url\(['"]?(\/src\/fonts\/[^'"\)]+)['"]?\)/g)].map(m=>m[1]);
+  assert.ok(fonts.length>=7,`${file} has local brand fonts`);
+  for(const font of fonts) assert.ok(existsSync('dist'+font),`${file}: missing preview font ${font}`);
+  if(file.includes('info.html')) assert.ok(fonts.includes('/src/fonts/tabler-icons-subset.ttf'));
+ }
+});
