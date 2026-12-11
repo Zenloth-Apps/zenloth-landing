@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { parse } from 'parse5';
 import { renderStoreBadges } from './mobile-stores.mjs';
 import { createHash } from 'node:crypto';
@@ -81,4 +81,21 @@ test('public document generation is repeatable', async () => {
  const first=files.map(file=>readFileSync(file,'utf8'));
  execFileSync(process.execPath,['scripts/build-public-pages.mjs']);
  assert.deepEqual(files.map(file=>readFileSync(file,'utf8')),first);
+});
+
+test('both landing locales use the new design and all local rebrand assets exist in preview', () => {
+ for (const [file,lang] of [['index.html','es'],['en/index.html','en']]) {
+  const html=readFileSync(file,'utf8');
+  assert.match(html,lang==='es'?/Una misión, cuatro formas de llegar/:/One mission, four ways to reach people/);
+  const doc=parse(html), nodes=[];
+  function visit(node){nodes.push(node);for(const child of node.childNodes||[])visit(child)} visit(doc);
+  for(const node of nodes){
+   for(const attr of node.attrs||[]){
+    if(attr.value.startsWith('/src/rebrand/')) {
+     assert.ok(existsSync('.'+attr.value),`${file}: missing ${attr.value}`);
+     assert.ok(existsSync('dist'+attr.value),`${file}: missing preview asset ${attr.value}`);
+    }
+   }
+  }
+ }
 });

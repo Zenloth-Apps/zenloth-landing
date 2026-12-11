@@ -4,10 +4,16 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-public-pages.mjs",
-    "test": "node --test scripts/public-pages.test.mjs"
+    "test": "node --test scripts/public-pages.test.mjs",
+    "test:performance": "node scripts/check-web-performance.mjs",
+    "test:performance:tooling": "node --test scripts/performance.test.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@puppeteer/browsers": "3.3.0",
+    "chrome-launcher": "1.2.1",
+    "lighthouse": "13.5.0",
     "parse5": "7.3.0",
-    "@playwright/test": "1.60.0"
+    "puppeteer-core": "25.19.0"
   }
 }

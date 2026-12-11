@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Zenloth landing rebranding</title>
+<meta content="Propuesta de rediseño del sitio informativo de Zenloth, fintech costarricense de bienestar financiero con un perezoso guía llamado Zenny. Muestra sus líneas de negocio para personas, empresas, asociaciones solidaristas y ecosistema de aliados, listas de espera para Zenny y Zenloth Business, y un formulario de contacto directo con el CEO. Estilo de landing fintech oscura con verde neón y mapa topográfico." name="claude:search"/>
+<meta content="Zenloth: bienestar financiero con IA y psicología del dinero para personas, empresas y asociaciones solidaristas en Latinoamérica." name="description"/>
+<link href="/src/logo/zenloth-favicon.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE  occasion: a confident fintech launch page, calm not loud
+   IDEA   a trail map through the Costa Rican jungle; Zenny is the guide who walks you to the next step
+   PICTURE Zenny, the photoreal sloth, standing on a lit clearing of a topographic map, with the app's cards floating around him
+   COLOUR jungle night #04130C ground, Zenloth green #51D984 accent, deep teal #0F766E and #065F46 support, mist #F5F6F8 band
+   TYPE   Space Grotesk display + Manrope text (brand fonts)
+   LAYOUT laptop: copy left, Zenny and cards right over full-bleed map; phone: title, Zenny, buttons */
+:root{color-scheme:dark;--bg:#04130C;--bg2:#071D13;--card:#0B2519;--line:rgba(81,217,132,.16);--ink:#EAF4EE;--mut:#9DB5A8;--g:#51D984;--t:#0F766E;--d:#065F46;--mist:#F5F6F8;--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:24px;letter-spacing:-.015em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lead{font-size:18px;color:var(--mut);max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font:700 16px Manrope,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.b1{background:var(--g);color:#04130C;box-shadow:0 0 0 0 rgba(81,217,132,.5)}
+.b1:hover{box-shadow:0 10px 40px -8px rgba(81,217,132,.6)}
+.b2{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid rgba(255,255,255,.18)}
+.b3{background:#04130C;color:#fff}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(4,19,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
+nav .lg{height:26px;width:auto}
+nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mut)}
+nav ul a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 600px at 72% 58%,rgba(81,217,132,.20),transparent 60%),radial-gradient(700px 500px at 10% 10%,rgba(15,118,110,.25),transparent 60%),var(--bg)}
+.topo{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(calc(100svh - 72px),820px);padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(42px,6.2vw,80px);letter-spacing:-.035em}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero .lead{margin:24px 0 34px;font-size:19px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.proof{display:flex;align-items:center;gap:14px;margin-top:34px;color:var(--mut);font-size:14px}
+.proof b{color:var(--ink)}
+.dots{display:flex}.dots i{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);margin-left:-8px;background:var(--t)}.dots i:first-child{margin-left:0;background:var(--g)}.dots i:nth-child(3){background:var(--d)}
+.stage{position:relative;height:clamp(460px,58vw,640px)}
+.glow{position:absolute;left:50%;bottom:4%;width:78%;height:16%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(81,217,132,.55),rgba(81,217,132,.12) 60%,transparent);filter:blur(6px)}
+.ring{position:absolute;left:50%;bottom:6%;width:62%;height:11%;transform:translateX(-50%);border-radius:50%;border:1.5px solid rgba(81,217,132,.55)}
+.zen{position:absolute;left:50%;bottom:9%;height:80%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.fl{position:absolute;background:rgba(11,37,25,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.7);font-size:14px}
+.f1{left:0;top:3%;width:200px}
+.f2{right:0;top:56%;width:248px}
+.f3{left:0;bottom:10%;width:206px}
+.fl small{display:block;color:var(--mut);font-size:13px}
+.hr{display:flex;align-items:center;gap:12px}
+.hr svg{flex:none}
+.big{font:700 28px "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.zb{display:flex;gap:10px;align-items:flex-start}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;overflow:hidden;flex:none;display:grid;place-items:center}
+.av img{width:78%;height:auto;margin:5px auto 0}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:41%;background:linear-gradient(90deg,var(--t),var(--g));border-radius:9px}
+@media (prefers-reduced-motion:no-preference){.zen{animation:bob 6s ease-in-out infinite}.f1{animation:bob 7s ease-in-out infinite .4s}.f2{animation:bob 8s ease-in-out infinite 1s}.f3{animation:bob 7.5s ease-in-out infinite .2s}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+/* partners strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.strip .wrap{display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
+.strip span{color:var(--mut);font-size:14px}
+.strip b{font:600 20px "Space Grotesk",sans-serif;color:#cfe0d6;letter-spacing:-.01em}
+/* problem */
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,6vw,80px);align-items:center}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.vs div{border-radius:var(--r);padding:28px;background:var(--card);border:1px solid var(--line)}
+.vs .eu{background:var(--g);color:#04130C;border:0}
+.vs strong{display:block;white-space:nowrap;font:700 clamp(40px,5.2vw,72px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.vs span{display:block;margin-top:10px;font-weight:700;font-size:18px}
+.vs small{display:block;font-size:14px;opacity:.75}
+.src{font-size:13px;color:var(--mut);margin-top:14px}
+.quote{font:600 clamp(26px,3vw,36px)/1.2 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.quote b{color:var(--g);font-weight:600}
+/* zenny */
+.zz{background:linear-gradient(180deg,var(--bg) 0%,#062217 100%)}
+.zgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+.phones{position:relative;height:560px}
+.ph{position:absolute;width:44%;aspect-ratio:712/1598;border-radius:34px;overflow:hidden;border:7px solid #111;box-shadow:0 0 0 2.5px #fff,0 40px 80px -30px rgba(0,0,0,.8)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.p1{left:0;top:40px;rotate:-7deg}.p2{left:28%;top:0;z-index:2}.p3{right:0;top:50px;rotate:7deg}
+.zsave{position:absolute;right:-6%;bottom:-8%;width:270px;aspect-ratio:1;z-index:3}
+.zsave img{position:absolute;left:50%;bottom:4%;height:92%;width:auto;transform:translateX(-50%);filter:drop-shadow(0 16px 20px rgba(0,0,0,.35))}
+.chat{margin-top:30px;display:flex;flex-direction:column;gap:10px;max-width:520px}
+.msg{padding:12px 16px;border-radius:18px;font-size:15px;max-width:88%}
+.me{align-self:flex-end;background:rgba(255,255,255,.08);border-bottom-right-radius:6px}
+.bot{background:var(--d);border-bottom-left-radius:6px}
+.bot b{color:var(--g)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.tri div{padding:18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.tri b{display:block;color:var(--ink);font:600 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+/* lines bento */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.ln{position:relative;border-radius:28px;padding:clamp(26px,3vw,38px);overflow:hidden;display:flex;flex-direction:column;gap:16px;min-height:430px}
+.ln .tag{align-self:flex-start;font:700 13px Manrope,sans-serif;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.18)}
+.ln h3{font-size:clamp(26px,2.6vw,34px)}
+.ln ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.ln li{display:flex;gap:10px}
+.ln li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:currentColor;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L4.6 10l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0a10 10 0 100 20 10 10 0 000-20zm-1.2 14.2L4.6 10l1.4-1.4 2.8 2.8 5.2-5.2 1.4 1.4-6.6 6.6z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ln .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.c1{grid-column:span 7;background:var(--g);color:#04130C}
+.c2{grid-column:span 5;background:var(--card);border:1px solid var(--line)}
+.c3{grid-column:span 5;background:var(--t)}
+.c4{grid-column:span 7;background:var(--mist);color:#04130C}
+.price{font:700 clamp(44px,5vw,64px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+.price small{font:600 17px Manrope,sans-serif;letter-spacing:0}
+.ref{font-size:14px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.ref b{color:var(--g)}
+.c3 .ref{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.15)}
+.c3 .ref b{color:#fff}
+.zpeek{position:absolute;right:-18px;bottom:-30px;height:250px;opacity:.95;pointer-events:none}
+.c1 .ln-body{max-width:62%}
+.c1 .foot{max-width:66%;justify-content:flex-start;gap:22px}
+.brands{display:flex;flex-wrap:wrap;gap:8px}
+.brands span{font-weight:700;font-size:14px;padding:8px 13px;border-radius:12px;background:#fff;border:1px solid #dfe4e7}
+.brands .k{background:#04130C;color:#fff;border:0}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px;counter-reset:s}
+.st{position:relative;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.st .w{font:700 14px Manrope,sans-serif;color:var(--g)}
+.st h3{font-size:20px;margin:10px 0 6px}
+.st p{font-size:14px;color:var(--mut)}
+.path{position:absolute;left:0;right:0;top:-24px;height:2px;background:repeating-linear-gradient(90deg,var(--g) 0 8px,transparent 8px 16px);opacity:.5}
+/* next */
+.next{background:var(--mist);color:#04130C}
+.next .lead{color:#3c4b44}
+.nx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:44px}
+.card{position:relative;border-radius:28px;padding:clamp(26px,3vw,40px);overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.k1{background:#04130C;color:var(--ink)}
+.k2{background:#fff;border:1px solid #dfe4e7}
+.card .logo{height:44px;width:auto;align-self:flex-start}
+.card h3{font-size:clamp(24px,2.4vw,30px)}
+.card p{font-size:16px}
+.k1 p{color:var(--mut)}.k2 p{color:#3c4b44}
+.pill{align-self:flex-start;font:700 13px Manrope,sans-serif;padding:6px 12px;border-radius:99px;background:rgba(81,217,132,.15);color:var(--g)}
+.k2 .pill{background:#e3f6ea;color:#065F46}
+.kz{position:absolute;right:16px;top:20px;height:190px;width:auto;pointer-events:none}
+.k1 .txt{max-width:70%}
+/* forms */
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{width:100%;font:16px Manrope,sans-serif;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--ink)}
+select option{color:#04130C}
+textarea{min-height:120px;resize:vertical}
+.k2 input,.k2 select{background:#f5f6f8;border-color:#d4dbd8;color:#04130C}
+.ok{display:none;padding:16px;border-radius:16px;background:rgba(81,217,132,.14);border:1px solid rgba(81,217,132,.4);font-size:15px}
+.k2 .ok{background:#e3f6ea;border-color:#a6e2bd}
+.ok a{font-weight:700}
+.ok.on{display:block}
+.err{color:#ff8a80;font-size:14px;min-height:0}
+/* ceo */
+.ceo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:start}
+.me2{display:flex;gap:16px;align-items:center;margin:28px 0}
+.me2 img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--g)}
+.me2 b{display:block;font:600 20px "Space Grotesk",sans-serif}
+.me2 span{color:var(--mut);font-size:15px}
+.direct{display:grid;gap:10px}
+.direct a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.direct a span{color:var(--mut);font-weight:500;font-size:14px}
+.panel{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:block;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:10px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.18);font-weight:600;font-size:14px}
+.chips input:checked+span{background:var(--g);color:#04130C;border-color:var(--g)}
+.chips input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-size:14px;font-weight:600;margin-bottom:8px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:56px 0 34px;background:#020d08}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h4{margin:0 0 12px;font:600 15px "Space Grotesk",sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+footer ul a{text-decoration:none;color:var(--mut)}
+footer ul a:hover{color:var(--ink)}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+/* responsive */
+@media (max-width:980px){nav ul{display:none}nav .btn.b1{margin-left:auto}.hero .wrap,.prob,.zgrid,.ceo{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:0;padding-top:48px}.stage{height:500px;max-width:560px;width:100%;margin:0 auto}.c1,.c2,.c3,.c4{grid-column:span 12}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.path{display:none}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{max-width:520px;width:100%;margin:0 auto}}
+@media (max-width:720px){.nx{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hero h1{font-size:40px}.stage{height:420px}.f1,.f3{display:none}.f2{width:210px;top:auto;bottom:0;right:0}.zen{bottom:14%;height:76%}.vs{gap:10px}.vs div{padding:20px}.tri{grid-template-columns:minmax(0,1fr)}.phones{height:440px}.zsave{width:190px;right:0;bottom:-6%}.c1 .ln-body{max-width:100%}.zpeek{display:none}.c1 .foot{max-width:100%}.p1{left:3%}.p3{right:3%}.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.kz{height:110px}.k1 .txt{max-width:100%}.fg{grid-template-columns:minmax(0,1fr)}.ln{min-height:0}nav .lg{height:22px}}
+/* investor relations */
+.ir{padding:56px 0 100px;min-height:80vh;background:radial-gradient(800px 500px at 85% 10%,rgba(81,217,132,.14),transparent 60%),var(--bg)}
+.back{display:inline-block;margin-bottom:30px;color:var(--mut);text-decoration:none;font-weight:600}
+.back:hover{color:var(--ink)}
+.irg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,5vw,64px);align-items:start}
+.ir h1{font-size:clamp(40px,5vw,64px)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0}
+.kpis div{padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.kpis b{display:block;font:700 clamp(20px,1.8vw,26px) "Space Grotesk",sans-serif;color:var(--g);white-space:nowrap}
+.kpis span{font-size:13px;color:var(--mut)}
+.deckimg{width:100%;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--g)}
+.dl{display:grid;gap:12px}
+.dl[hidden],form[hidden]{display:none}
+@media (max-width:980px){.irg{grid-template-columns:minmax(0,1fr)}.deckimg{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pg3>div{display:flex;flex-direction:column;gap:4px;padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.lgbox{display:grid;place-items:center;height:150px;border-radius:16px;background:#fff;margin-bottom:12px;padding:24px 28px}
+.lgbox img{max-height:96px;max-width:100%;width:auto;height:auto;object-fit:contain}
+.pg3 b{font:600 18px "Space Grotesk",sans-serif}
+.pg3>div>span:last-child{color:var(--mut);font-size:14px}
+@media (max-width:720px){.pg3{grid-template-columns:minmax(0,1fr)}}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.mobile-nav{display:none}
+@media(max-width:980px){nav .wrap{height:auto;min-height:72px;flex-wrap:wrap;gap:12px}.mobile-nav{display:block;order:3;width:100%}.mobile-nav summary{min-height:44px;cursor:pointer}.mobile-nav ul{display:flex;flex-wrap:wrap;gap:12px 20px;margin:0;padding:0 0 16px}.mobile-nav a{display:inline-block;min-height:44px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main navigation"><div class="wrap">
+<a aria-label="Zenloth, home" href="#top"><img alt="Zenloth" class="lg" height="278" src="/src/rebrand/img/logo-zenloth-white.png" width="1072"/></a>
+<ul>
+<li><a href="#zenny">Zenny</a></li>
+<li><a href="#soluciones">Solutions</a></li>
+<li><a href="#organizaciones">Organizations</a></li>
+<li><a href="#proximamente">Coming soon</a></li>
+<li><a href="#contacto">Contact</a></li>
+</ul>
+<a class="btn b1" href="https://zenloth.tech/es">Try for free</a>
+<details class="mobile-nav"><summary>Menu</summary><ul><li><a href="#zenny">Zenny</a></li><li><a href="#soluciones">Solutions</a></li><li><a href="#organizaciones">Organizations</a></li><li><a href="#proximamente">Coming soon</a></li><li><a href="#contacto">Contact</a></li></ul></details>
+</div></nav>
+<main id="home">
+<header class="hero" id="top">
+<svg aria-hidden="true" class="topo" id="topo"></svg>
+<div class="wrap">
+<div>
+<h1>Financial well-being is a <em>right</em>, not a privilege.</h1>
+<p class="lead">Zenloth brings together an AI-powered app, money psychology and an ecosystem of benefits to help people, businesses and associations make better decisions with their money. Zenny is with you every step of the way.</p>
+<div data-store-badges=""></div>
+<div class="ctas">
+<a class="btn b1" href="https://zenloth.tech/es">Try 7 days free</a>
+</div>
+<div class="proof"><span class="dots"><i></i><i></i><i></i></span><span>Made in <b>Costa Rica</b> for <b>Latin America</b></span></div>
+</div>
+<div class="stage">
+<div class="glow"></div><div class="ring"></div>
+<img alt="Zenny, Zenloth’s sloth guide, waving" class="zen" height="773" src="/src/rebrand/img/zenny-hola-o.png" width="596"/>
+<div class="fl f1"><div class="hr">
+<svg aria-hidden="true" height="54" viewbox="0 0 54 54" width="54"><circle cx="27" cy="27" fill="none" r="22" stroke="rgba(255,255,255,.12)" stroke-width="6"></circle><circle cx="27" cy="27" fill="none" r="22" stroke="#51D984" stroke-dasharray="99.5 138.2" stroke-linecap="round" stroke-width="6" transform="rotate(-90 27 27)"></circle></svg>
+<div><small>Financial health</small><span class="big">72%</span></div></div></div>
+<div class="fl f2"><div class="zb"><span class="av"><img alt="" src="/src/rebrand/img/zenny-cara.png"/></span>
+<div><small>Zenny</small>You spent ₡12,400 less on food this week. Great work!</div></div></div>
+<div class="fl f3"><small>Goal: Manuel Antonio</small><b>₡184,500 of ₡450,000</b><div class="bar"><i></i></div></div>
+</div>
+</div>
+</header>
+<section aria-label="Who we work with" class="strip"><div class="wrap">
+<span>Who we work with</span>
+<b>Solidaristas Click</b><b>CR Hoy Pro</b><b>AVIT</b>
+</div></section>
+<section class="band"><div class="wrap prob">
+<div>
+<h2>Money is not the problem. No one taught us how to manage it.</h2>
+<p class="lead" style="margin-top:20px">Behind every debt are stress, rushed decisions and a relationship with money we were never taught to navigate. That is why we combine finance and psychology: to change habits, not just numbers.</p>
+</div>
+<div>
+<p style="font-weight:700;margin-bottom:8px">Adults with basic financial literacy</p>
+<div class="vs">
+<div><strong>1 in 3</strong><span>Latin America</span><small>Costa Rica 35%, Brazil 35%, Mexico 32%</small></div>
+<div class="eu"><strong>2 in 3</strong><span>Northern Europe</span><small>Germany 66%, United Kingdom 67%</small></div>
+</div>
+<p class="src">Source: S&amp;P Global FinLit Survey (S&amp;P, World Bank, Gallup and GFLEC).</p>
+</div>
+</div></section>
+<section class="band zz" id="zenny"><div class="wrap zgrid">
+<div aria-label="Zenloth app screens" class="phones">
+<div class="ph p1"><img alt="Transactions by category screen" loading="lazy" src="/src/rebrand/img/app-s3.webp"/></div>
+<div class="ph p2"><img alt="Home screen showing financial health and spending pace" loading="lazy" src="/src/rebrand/img/app-s2.webp"/></div>
+<div class="ph p3"><img alt="Tools and partners screen" loading="lazy" src="/src/rebrand/img/app-s4.webp"/></div>
+<div class="zsave"><img alt="Zenny saving coins in a jar" height="779" loading="lazy" src="/src/rebrand/img/zenny-ahorrando-o.png" width="615"/></div>
+</div>
+<div>
+<h2>Meet Zenny, your judgment-free guide</h2>
+<p class="lead" style="margin-top:18px">Zenny reads your expenses, explains your numbers and suggests your next step. At your pace, like a wise sloth from the Costa Rican rainforest.</p>
+<div aria-live="polite" class="chat" id="chat">
+<div class="msg me">Zenny, how much can I save this month?</div>
+<div class="msg bot">At this pace, you will save <b>₡96,000</b>. If you cut back a little on weekend spending, you could reach <b>₡120,000</b>.</div>
+</div>
+<div class="tri">
+<div><b>In the app</b>An AI coach that automatically records expenses from receipts in your email.</div>
+<div><b>In workshops</b>Your guide to finance and money psychology workshops.</div>
+<div><b>Coming soon for children</b>Zenny, the Duolingo of finance for the family.</div>
+</div>
+</div>
+</div></section>
+<section class="band" id="soluciones"><div class="wrap">
+<div class="head">
+<h2>One mission, four ways to reach people</h2>
+<p class="lead">We reach people directly and through the organizations where they already work, save and shop.</p>
+</div>
+<div class="bento">
+<article class="ln c1">
+<span class="tag">Individuals · B2C</span>
+<div class="ln-body">
+<h3>Your money in order, with Zenny by your side</h3>
+<ul style="margin-top:16px">
+<li>Expenses recorded automatically in colones and dollars</li>
+<li>Living budgets, goals and financial health</li>
+<li>AI coach and discounts at partner businesses</li>
+</ul>
+</div>
+<div class="foot">
+<div class="price">₡6,500<small> /month</small></div>
+<a class="btn b3" href="https://zenloth.tech/es">Try 7 days free</a>
+</div>
+<img alt="" class="zpeek" loading="lazy" src="/src/rebrand/img/zenny-pointing.webp"/>
+</article>
+<article class="ln c2">
+<span class="tag" style="background:rgba(81,217,132,.14);color:var(--g)">Businesses · B2B</span>
+<h3>Financial well-being as a benefit</h3>
+<ul>
+<li>The app for every employee</li>
+<li>Finance and money psychology workshops</li>
+<li>Aggregated, anonymous reports for Human Resources</li>
+</ul>
+<p class="ref">More than <b>25 companies</b> are already talking with us.</p>
+<div class="foot"><a class="btn b1" data-pick="empresa" href="#contacto">Schedule a meeting</a></div>
+</article>
+<article class="ln c3">
+<span class="tag">Solidarity associations · B2A</span>
+<h3>An annual partnership that strengthens returns</h3>
+<ul>
+<li>Financial health assessment (IDEAL Index) and six workshops per year</li>
+<li>Follow-up and results at 6 and 12 months</li>
+<li>The association pays only for enrolled members and earns a margin</li>
+</ul>
+<p class="ref">Present at training by <b>Solidaristas Click</b>.</p>
+<div class="foot"><a class="btn b3" data-pick="asociacion" href="#contacto">Request the proposal</a></div>
+</article>
+<article class="ln c4">
+<span class="tag" style="background:#e3f6ea;color:#065F46">Fintech ecosystem</span>
+<h3>Real benefits for our users, and room for your brand</h3>
+<p style="color:#3c4b44">We connect users with partners who help them save and choose better financial products. With CR Hoy Pro, they get discounts at 20 businesses.</p>
+<div class="brands"><span class="k">CR Hoy Pro</span><span class="k">AVIT</span><span>Uber</span><span>Subway</span><span>Taco Bell</span><span>PedidosYa</span><span>Smart Fit</span><span>+13 businesses</span></div>
+<div class="foot"><strong style="font-size:17px">Does your brand want to join?</strong><a class="btn b3" data-pick="partner" href="#contacto">Become an ecosystem partner</a></div>
+</article>
+</div>
+</div></section>
+<section class="band" id="organizaciones" style="padding-top:0"><div class="wrap">
+<div class="head">
+<h2>How we work with businesses and associations</h2>
+<p class="lead">We measure at the start, provide support throughout the year and show results. Each person’s information is confidential: the organization receives only aggregated data.</p>
+</div>
+<div class="steps" style="position:relative">
+<div class="path"></div>
+<div class="st"><span class="w">Month 1</span><h3>IDEAL assessment</h3><p>A two-minute anonymous survey across five pillars: income, debt, emotions, autonomy and liquidity.</p></div>
+<div class="st"><span class="w">Months 1 to 12</span><h3>6 tailored workshops</h3><p>In person or online, with topics based on the assessment results.</p></div>
+<div class="st"><span class="w">Month 6</span><h3>First report</h3><p>A new assessment: progress by pillar and participation.</p></div>
+<div class="st"><span class="w">Month 12</span><h3>Annual report</h3><p>Results for the year and a plan to renew the partnership.</p></div>
+</div>
+</div></section>
+<section class="band progs" id="programas" style="padding-top:0"><div class="wrap">
+<div class="head">
+<h2>Programs that selected us</h2>
+<p class="lead">We were selected for startup acceleration and entrepreneurship programs in Latin America.</p>
+</div>
+<div class="pg3">
+<div><span class="lgbox"><img alt="Emprelatam" height="130" loading="lazy" src="/src/rebrand/img/logo-emprelatam.png" width="600"/></span><b>Emprelatam</b><span>Acceleration and Demo Day 2026</span></div>
+<div><span class="lgbox"><img alt="INCAE Business School" height="85" loading="lazy" src="/src/rebrand/img/logo-incae.png" width="600"/></span><b>INCAE Business School</b><span>INCAE Award</span></div>
+<div><span class="lgbox"><img alt="Claude for Startups" height="229" loading="lazy" src="/src/rebrand/img/logo-claude-startups.png" width="470"/></span><b>Claude for Startups</b><span>Anthropic startup program</span></div>
+</div>
+</div></section>
+<section class="band next" id="proximamente"><div class="wrap">
+<div class="head" style="margin-bottom:0">
+<h2>Coming next: be first in line</h2>
+<p class="lead">We are building two new products. The first people on the list will try them before anyone else.</p>
+</div>
+<div class="nx">
+<article class="card k1">
+<img alt="Zenny using a computer" class="kz" height="767" loading="lazy" src="/src/rebrand/img/zenny-compu-o.png" width="599"/>
+<img alt="Zenny" class="logo" height="242" src="/src/rebrand/img/logo-zenny.png" width="898"/>
+<span class="pill">Waitlist</span>
+<div class="txt"><h3>The Duolingo of finance for children</h3>
+<p style="margin-top:10px">Short lessons, games and streaks help children learn to save, spend and dream about money. Families can see their progress.</p></div>
+<form data-form="Lista de espera Zenny" novalidate="">
+<div class="row">
+<label>Name<input autocomplete="name" id="wz-nombre" name="nombre" required=""/></label>
+<label>Email<input autocomplete="email" id="wz-correo" name="correo" required="" type="email"/></label>
+</div>
+<label>I am a<select id="wz-perfil" name="perfil"><option value="Madre o padre">Parent</option><option value="Docente">Teacher</option><option value="Colegio o escuela">School</option><option value="Otro">Other</option></select></label>
+<p class="err" role="alert"></p>
+<button class="btn b1" type="submit">Join the Zenny waitlist</button>
+<div aria-live="polite" class="ok"></div>
+</form>
+</article>
+<article class="card k2">
+<img alt="Zenloth Business" class="logo" height="359" src="/src/rebrand/img/logo-business-white.png" style="filter:brightness(0)" width="837"/>
+<span class="pill">Waitlist</span>
+<h3>Clear finances for small businesses</h3>
+<p>Cash flow, expenses and your business’s financial health in one place, with Zenloth intelligence to help you decide in time.</p>
+<form data-form="Lista de espera Zenloth Business" novalidate="">
+<div class="row">
+<label>Name<input autocomplete="name" id="wb-nombre" name="nombre" required=""/></label>
+<label>Email<input autocomplete="email" id="wb-correo" name="correo" required="" type="email"/></label>
+</div>
+<label>Company<input autocomplete="organization" id="wb-empresa" name="empresa" required=""/></label>
+<p class="err" role="alert"></p>
+<button class="btn b3" type="submit">Join the Business waitlist</button>
+<div aria-live="polite" class="ok"></div>
+</form>
+</article>
+</div>
+</div></section>
+<section class="band" id="contacto"><div class="wrap ceo">
+<div>
+<h2>Let’s talk directly</h2>
+<p class="lead" style="margin-top:18px">Businesses, associations, partners, investors or press: send me an email and I will reply personally.</p>
+<div class="me2"><img alt="Ignacio Santillán" height="84" src="/src/rebrand/img/ignacio.webp" width="84"/><div><b>Ignacio Santillán</b><span>CEO and founder of Zenloth</span></div></div>
+<div class="direct">
+<a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Email</span></a>
+<a href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20vi%20la%20p%C3%A1gina%20de%20Zenloth%20y%20me%20gustar%C3%ADa%20conversar">+506 6004-1906 <span>WhatsApp</span></a>
+</div>
+</div>
+<div class="panel">
+<form data-form="Contacto con el CEO" id="fc" novalidate="">
+<fieldset>
+<legend>What would you like to discuss?</legend>
+<div class="chips">
+<label><input checked="" id="i-empresa" name="interes" type="radio" value="Empresa (B2B)"/><span>My company</span></label>
+<label><input id="i-asociacion" name="interes" type="radio" value="Asociación solidarista (B2A)"/><span>My association</span></label>
+<label><input id="i-partner" name="interes" type="radio" value="Partner del ecosistema"/><span>Become a partner</span></label>
+<label><input id="i-inversion" name="interes" type="radio" value="Inversión"/><span>Investment</span></label>
+<label><input id="i-otro" name="interes" type="radio" value="Prensa u otro"/><span>Press or other</span></label>
+</div>
+</fieldset>
+<div class="row">
+<label>Name<input autocomplete="name" id="c-nombre" name="nombre" required=""/></label>
+<label>Organization<input autocomplete="organization" id="c-org" name="organizacion"/></label>
+</div>
+<div class="row">
+<label>Email<input autocomplete="email" id="c-correo" name="correo" required="" type="email"/></label>
+<label>Phone<input autocomplete="tel" id="c-tel" name="telefono" type="tel"/></label>
+</div>
+<label>Message<textarea id="c-msg" name="mensaje" placeholder="Briefly tell me what you have in mind" required=""></textarea></label>
+<p class="err" role="alert"></p>
+<button class="btn b1" type="submit">Email Ignacio</button>
+<div aria-live="polite" class="ok"></div>
+</form>
+</div>
+</div></section>
+</main>
+<main class="ir" hidden="" id="inversionistas">
+<div class="wrap">
+<a class="back" href="#top">← Back to the site</a>
+<div class="irg">
+<div>
+<h1>Investors</h1>
+<p class="lead" style="margin-top:18px">We are raising an angel round to secure 12 months of runway and reach operating break-even. Enter your details and download our investor deck.</p>
+<div class="kpis">
+<div><b>$100K</b><span>Angel round</span></div>
+<div><b>$45K</b><span>Raised from friends and family</span></div>
+<div><b>25+</b><span>Companies in the B2B pipeline</span></div>
+<div><b>12 months</b><span>To reach break-even</span></div>
+</div>
+<img alt="Zenloth investor deck cover" class="deckimg" height="1125" src="/src/rebrand/img/deck-cover.webp" width="2000"/>
+</div>
+<div class="panel">
+<h3>Download the deck</h3>
+<p style="color:var(--mut);font-size:15px;margin:6px 0 18px">10-page PDF: problem, solution, revenue model, market, traction, team and use of funds.</p>
+<form data-form="Inversionistas: descarga del deck" data-gate="1" id="fi" novalidate="">
+<div class="row">
+<label>Name<input autocomplete="name" id="ir-nombre" name="nombre" required=""/></label>
+<label>Email<input autocomplete="email" id="ir-correo" name="correo" required="" type="email"/></label>
+</div>
+<div class="row">
+<label>Fund or organization<input autocomplete="organization" id="ir-org" name="organizacion"/></label>
+<label>Profile<select id="ir-perfil" name="perfil"><option value="Inversionista ángel">Angel investor</option><option value="Fondo de venture capital">Venture capital fund</option><option>Family office</option><option value="Aceleradora">Accelerator</option><option value="Otro">Other</option></select></label>
+</div>
+<label class="chk"><input checked="" id="ir-ok" name="contacto" type="checkbox" value="Sí"/> I agree to be contacted by Ignacio about the round</label>
+<p class="err" role="alert"></p>
+<button class="btn b1" type="submit">Download the deck</button>
+<div aria-live="polite" class="ok"></div>
+</form>
+<div class="dl" hidden="" id="dl">
+<p><b>Thank you!</b> You can now download the deck.</p>
+<a class="btn b1" download="Zenloth - Pitch Deck Angel.pdf" href="/src/rebrand/docs/Zenloth-Pitch-Deck-Angel.pdf" id="dlpdf" rel="noopener" target="_blank">Download PDF (2.4 MB)</a>
+<a class="btn b2" href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20descargu%C3%A9%20el%20deck%20de%20Zenloth%20y%20me%20interesa%20conversar%20la%20inversi%C3%B3n">Talk to Ignacio</a>
+</div>
+<p class="src" style="margin-top:16px">This form does not send or store your information. You can download the document directly.</p>
+</div>
+</div>
+</div>
+</main>
+<footer><div class="wrap">
+<div class="fg">
+<div><img alt="Zenloth" src="/src/rebrand/img/logo-zenloth-white.png" style="height:28px;width:auto"/><p style="color:var(--mut);margin-top:14px;font-size:15px;max-width:320px">Financial well-being is a right, not a privilege.</p></div>
+<div><h4>Solutions</h4><ul><li><a href="#soluciones">Individuals</a></li><li><a href="#soluciones">Businesses</a></li><li><a href="#soluciones">Associations</a></li><li><a href="#soluciones">Ecosystem</a></li></ul></div>
+<div><h4>Coming soon</h4><ul><li><a href="#proximamente">Zenny for children</a></li><li><a href="#proximamente">Zenloth Business</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech</a></li><li><a href="https://wa.me/50660041906">WhatsApp</a></li><li><a href="https://zenloth.tech/es">Open the app</a></li><li><a href="#inversionistas">Investors</a></li></ul></div>
+</div>
+<div class="legal"><a href="/" hreflang="es" id="lang" lang="es">Español</a><a href="/info.html">Information center and legal documents</a><span>© 2026 Zenloth · Made in Costa Rica</span><span>Your data is encrypted and never sold.</span></div>
+</div></footer>
+<script>
+{
+// Pegá aquí el endpoint de Formspree (p. ej. https://formspree.io/f/abcdwxyz) para recibir los formularios en nacho@zenloth.tech
+const FORM_ENDPOINT = '';
+const TO = 'nacho@zenloth.tech';
+
+// Topographic map lines behind the hero
+const topo = document.getElementById('topo');
+const drawTopo = () => {
+  const W = topo.clientWidth, H = topo.clientHeight;
+  if (!W || !H) return;
+  const cx = W * .7, cy = H * .62;
+  let s = 7, out = '';
+  const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const ph = [rnd() * 6, rnd() * 6, rnd() * 6];
+  for (let k = 1; k <= 22; k++) {
+    const r = k * Math.max(W, H) / 26;
+    let d = '';
+    for (let i = 0; i <= 96; i++) {
+      const a = i / 96 * Math.PI * 2;
+      const w = 1 + .16 * Math.sin(3 * a + ph[0] + k * .12) + .09 * Math.sin(5 * a + ph[1]) + .05 * Math.sin(8 * a + ph[2] + k * .3);
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r * w * 1.25).toFixed(1) + ' ' + (cy + Math.sin(a) * r * w * .8).toFixed(1);
+    }
+    const o = Math.max(.05, .3 - k * .011);
+    out += `<path d="${d}Z" fill="none" stroke="rgba(81,217,132,${o.toFixed(3)})" stroke-width="${k % 5 ? 1 : 1.6}"/>`;
+  }
+  topo.innerHTML = out;
+};
+const topoObs = new ResizeObserver(drawTopo);
+topoObs.observe(topo);
+
+// Investor relations view, only reachable through #inversionistas
+const home = document.getElementById('home'), irv = document.getElementById('inversionistas');
+const route = () => {
+  const on = location.hash === '#inversionistas';
+  home.hidden = on; irv.hidden = !on;
+  if (on) window.scrollTo(0, 0);
+  else if (location.hash.length > 1) { try { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); } catch (x) {} }
+};
+window.addEventListener('hashchange', route);
+route();
+
+// Choosing "Inversión" in the contact form opens the investor page with the deck
+document.getElementById('i-inversion').addEventListener('change', e => {
+  if (!e.target.checked) return;
+  document.getElementById('i-empresa').checked = true;
+  location.hash = '#inversionistas';
+});
+
+// Close the mobile navigation after choosing a destination.
+document.querySelectorAll('.mobile-nav a').forEach(a => a.addEventListener('click', () => { a.closest('details').open = false; }));
+
+// Buttons that open the contact form with a topic already chosen
+document.querySelectorAll('[data-pick]').forEach(a => a.addEventListener('click', () => {
+  const r = document.getElementById('i-' + a.dataset.pick);
+  if (r) r.checked = true;
+  setTimeout(() => document.getElementById('c-nombre').focus({preventScroll: true}), 600);
+}));
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// Writes a clear, ready-to-send email from what the person filled in
+const TOPICS = {
+  'Empresa (B2B)': ['Bienestar financiero para mi empresa', 'llevar Zenloth como beneficio de bienestar financiero para los colaboradores de mi empresa'],
+  'Asociación solidarista (B2A)': ['Alianza con mi asociación solidarista', 'una alianza anual entre Zenloth y nuestra asociación solidarista'],
+  'Partner del ecosistema': ['Quiero ser partner del ecosistema', 'sumar mi marca al ecosistema de beneficios de Zenloth'],
+  'Inversión': ['Interés en invertir en Zenloth', 'la ronda de inversión de Zenloth'],
+  'Prensa u otro': ['Consulta desde el sitio web', 'una consulta de prensa u otro tema']
+};
+const buildMail = (form, d) => {
+  const n = (d.nombre || '').trim(), org = (d.organizacion || d.empresa || '').trim();
+  const who = org ? n + ' (' + org + ')' : n;
+  const lines = [];
+  const sign = ['', 'Saludos,', n];
+  if (form === 'Contacto con el CEO') {
+    const t = TOPICS[d.interes] || TOPICS['Prensa u otro'];
+    lines.push('Hola Ignacio:', '', 'Mi nombre es ' + n + (org ? ', de ' + org : '') + '. Te escribo desde la página de Zenloth porque me interesa conversar sobre ' + t[1] + '.', '');
+    if (d.mensaje && d.mensaje.trim()) lines.push(d.mensaje.trim(), '');
+    lines.push('Mis datos de contacto:', '- Correo: ' + d.correo);
+    if (d.telefono) lines.push('- Teléfono: ' + d.telefono);
+    if (org) lines.push('- Organización: ' + org);
+    lines.push('', 'Quedo pendiente de tu respuesta para coordinar una conversación.', ...sign);
+    return {subject: t[0] + ' · ' + who, body: lines.join('\n')};
+  }
+  if (form === 'Lista de espera Zenny') {
+    lines.push('Hola equipo de Zenloth:', '', 'Me gustaría unirme a la lista de espera de Zenny, la app para que niñas y niños aprendan sobre el dinero. Me interesa como ' + (d.perfil || 'persona interesada').toLowerCase() + '.', '', 'Pueden escribirme a ' + d.correo + ' cuando esté disponible.', ...sign);
+    return {subject: 'Lista de espera de Zenny · ' + n, body: lines.join('\n')};
+  }
+  if (form === 'Lista de espera Zenloth Business') {
+    lines.push('Hola equipo de Zenloth:', '', 'Me gustaría unirme a la lista de espera de Zenloth Business para ' + (org || 'mi empresa') + '.', '', 'Pueden escribirme a ' + d.correo + ' cuando esté disponible.', ...sign);
+    return {subject: 'Lista de espera de Zenloth Business · ' + who, body: lines.join('\n')};
+  }
+  lines.push('Hola Ignacio:', '', 'Descargué el deck de inversión de Zenloth y me interesa conocer más sobre la ronda.', '', 'Perfil: ' + (d.perfil || ''), '- Correo: ' + d.correo);
+  if (org) lines.push('- Organización: ' + org);
+  lines.push(...sign);
+  return {subject: 'Interés en la ronda de Zenloth · ' + who, body: lines.join('\n')};
+};
+
+document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = f.querySelector('.err'), ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
+  err.textContent = ''; ok.classList.remove('on');
+  const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
+  if (bad) { err.textContent = bad.type === 'email' ? 'Check your email address.' : 'Complete the required fields.'; bad.focus(); return; }
+  const data = Object.fromEntries(new FormData(f));
+  data.formulario = f.dataset.form;
+  const gate = f.dataset.gate ? () => { f.hidden = true; const d = document.getElementById('dl'); d.hidden = false; d.querySelector('a').focus(); } : null;
+  if (FORM_ENDPOINT) {
+    btn.disabled = true; const t = btn.textContent; btn.textContent = 'Sending…';
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify({...data, _subject: buildMail(f.dataset.form, data).subject, mensaje_completo: buildMail(f.dataset.form, data).body})});
+      if (!r.ok) throw 0;
+      if (gate) { gate(); btn.disabled = false; btn.textContent = t; return; }
+      ok.innerHTML = '<b>¡Listo, ' + esc(data.nombre.split(' ')[0]) + '!</b> Recibimos tu mensaje y te escribimos pronto.';
+      ok.classList.add('on'); f.reset();
+    } catch (x) {
+      err.innerHTML = 'We could not send it. Email us at <a href="mailto:' + TO + '">' + TO + '</a>.';
+    }
+    btn.disabled = false; btn.textContent = t;
+    return;
+  }
+  // Sin endpoint configurado: la descarga se libera igual, pero el correo del inversionista no se registra
+  if (gate) { gate(); return; }
+  // Sin endpoint configurado: se prepara el correo para enviarlo desde la app de correo
+  const m = buildMail(f.dataset.form, data);
+  const href = 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+  ok.innerHTML = 'Your message is ready. <a href="' + href + '">Open it in your email app</a> to send it to ' + TO + '.';
+  ok.classList.add('on');
+}));
+}
+</script>
+</body>
+</html>
