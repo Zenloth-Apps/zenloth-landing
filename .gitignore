@@ -3,3 +3,5 @@ playwright-report/
 test-results/
 dist/
 release.json
+performance-reports/
+.performance-dist/

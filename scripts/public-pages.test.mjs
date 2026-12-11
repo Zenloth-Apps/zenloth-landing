@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { parse } from 'parse5';
 import { renderStoreBadges } from './mobile-stores.mjs';
 import { createHash } from 'node:crypto';
@@ -81,4 +81,32 @@ test('public document generation is repeatable', async () => {
  const first=files.map(file=>readFileSync(file,'utf8'));
  execFileSync(process.execPath,['scripts/build-public-pages.mjs']);
  assert.deepEqual(files.map(file=>readFileSync(file,'utf8')),first);
+});
+
+test('both landing locales use the new design and all local rebrand assets exist in preview', () => {
+ for (const [file,lang] of [['index.html','es'],['en/index.html','en']]) {
+  const html=readFileSync(file,'utf8');
+  assert.match(html,lang==='es'?/Una misión, cuatro formas de llegar/:/One mission, four ways to reach people/);
+  const doc=parse(html), nodes=[];
+  function visit(node){nodes.push(node);for(const child of node.childNodes||[])visit(child)} visit(doc);
+  for(const node of nodes){
+   for(const attr of node.attrs||[]){
+    if(attr.value.startsWith('/src/rebrand/')) {
+     assert.ok(existsSync('.'+attr.value),`${file}: missing ${attr.value}`);
+     assert.ok(existsSync('dist'+attr.value),`${file}: missing preview asset ${attr.value}`);
+    }
+   }
+  }
+ }
+});
+
+test('page typography and icons load from bundled assets in the preview export', () => {
+ for (const file of ['index.html','en/index.html','info.html','en/info.html']) {
+  const html=readFileSync(file,'utf8');
+  assert.doesNotMatch(html,/fonts\.googleapis\.com|cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont/);
+  const fonts=[...html.matchAll(/url\(['"]?(\/src\/fonts\/[^'"\)]+)['"]?\)/g)].map(m=>m[1]);
+  assert.ok(fonts.length>=7,`${file} has local brand fonts`);
+  for(const font of fonts) assert.ok(existsSync('dist'+font),`${file}: missing preview font ${font}`);
+  if(file.includes('info.html')) assert.ok(fonts.includes('/src/fonts/tabler-icons-subset.ttf'));
+ }
 });
