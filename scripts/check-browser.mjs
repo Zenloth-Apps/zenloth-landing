@@ -12,6 +12,10 @@ try {
  browser=await chromium.launch({headless:true});
  for(const [locale,language] of [['es-CR','es'],['en-US','en']]) for(const width of [390,1440]) {
   const context=await browser.newContext({locale,viewport:{width,height:900}}),page=await context.newPage(),errors=[];
+  await context.addInitScript(()=>document.addEventListener('click',event=>{
+   const link=event.target.closest('a[href^="mailto:"]');
+   if(link){window.__mailHandoffs??=[];window.__mailHandoffs.push({href:link.href,active:navigator.userActivation.isActive});event.preventDefault();}
+  },true));
   page.on('pageerror',e=>errors.push(e.message));
   assert.equal((await page.goto(origin+'/',{waitUntil:'load'})).status(),200);
   assert.equal(await page.locator('html').getAttribute('lang'),language);
@@ -22,13 +26,18 @@ try {
   assert.equal((await page.request.get(origin+'/src/rebrand/docs/Zenloth-Pitch-Deck-Angel.pdf')).status(),200);
   const switcher=page.locator('nav #lang2');assert.ok(await switcher.isVisible());assert.equal(await switcher.getAttribute('href'),'/');
   const bounds=await switcher.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width);
-  const direct=page.locator('#contacto .mail-contact a');assert.equal(await direct.count(),3);
-  assert.equal(new URL(await direct.nth(0).getAttribute('href')).hostname,'mail.google.com');
-  assert.equal(new URL(await direct.nth(1).getAttribute('href')).hostname,'outlook.office.com');
-  assert.equal(await direct.nth(2).getAttribute('href'),'mailto:nacho@zenloth.tech');
+  const direct=page.locator('#contacto .mail-contact > a');assert.equal(await direct.count(),1);
+  assert.equal(await direct.getAttribute('href'),'mailto:nacho@zenloth.tech');
+  assert.equal(await page.locator('#contacto .mail-contact details').getAttribute('open'),null);
+  await direct.click();assert.deepEqual(await page.evaluate(()=>window.__mailHandoffs.shift()),{href:'mailto:nacho@zenloth.tech',active:true});
   await page.locator('#c-nombre').fill('Test name');await page.locator('#c-correo').fill('test@example.invalid');
   await page.locator('#c-msg').fill('Question & details + follow-up?');await page.locator('#fc button[type=submit]').click();
+  const handoff=await page.evaluate(()=>window.__mailHandoffs.shift());assert.equal(handoff.active,true,'email handoff follows the submit gesture');
+  const native=new URL(handoff.href);assert.equal(native.protocol,'mailto:');assert.equal(native.pathname,'nacho@zenloth.tech');
+  assert.ok(native.searchParams.get('body').includes('Question & details + follow-up?'));assert.ok(native.searchParams.get('body').includes('test@example.invalid'));
+  const details=page.locator('#fc .ok details');assert.equal(await details.getAttribute('open'),null,'alternatives start hidden');
   const drafts=page.locator('#fc .ok .mail-providers a');assert.equal(await drafts.count(),3);
+  await details.locator('summary').click();
   for(const [index,host] of [[0,'mail.google.com'],[1,'outlook.office.com']]) {
    const link=drafts.nth(index),url=new URL(await link.getAttribute('href'));assert.equal(url.hostname,host);
    assert.equal(url.searchParams.get('to'),'nacho@zenloth.tech');assert.ok(url.searchParams.get('body').includes('Question & details + follow-up?'));
@@ -41,9 +50,10 @@ try {
   const other=language==='es'?'en':'es';assert.equal(page.url(),origin+'/');assert.equal(await page.locator('html').getAttribute('lang'),other);
   assert.equal(await page.evaluate(()=>window.__landingTestMarker),true,'switch does not navigate or reload');
   assert.equal(await page.locator('#c-nombre').inputValue(),'Test name','switch preserves form entries');
-  assert.match(await page.locator('#fc .ok p').innerText(),other==='en'?/Send it from there/i:/Enviá el mensaje desde ahí/i);
+  assert.match(await page.locator('#fc .ok p').innerText(),other==='en'?/send the message in your email app/i:/enviá el mensaje desde tu app/i);
+  assert.notEqual(await page.locator('#fc .ok details').getAttribute('open'),null,'language switch preserves the open fallback');
   await page.locator('#c-msg').fill('Updated message');assert.equal(await page.locator('#fc .ok').isVisible(),false,'editing invalidates the old draft');
-  await page.locator('#fc button[type=submit]').click();assert.ok(new URL(await page.locator('#fc .ok .mail-providers a').first().getAttribute('href')).searchParams.get('body').includes('Updated message'));
+  await page.locator('#fc button[type=submit]').click();assert.ok(new URL((await page.evaluate(()=>window.__mailHandoffs.shift())).href).searchParams.get('body').includes('Updated message'));
   assert.match(await page.locator('#home h1').innerText(),other==='es'?/bienestar financiero/i:/financial well-being/i);
   await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),other,'manual choice survives reload');
   await page.locator('footer #lang').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('html').getAttribute('lang'),language);

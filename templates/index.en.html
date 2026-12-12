@@ -190,8 +190,9 @@ textarea{min-height:120px;resize:vertical}
 .direct a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
 .direct a span{color:var(--mut);font-weight:500;font-size:14px}
 .mail-contact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.mail-contact b{display:block;overflow-wrap:anywhere}
-.mail-contact p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.mail-contact>a{padding:0;background:none;border:0;overflow-wrap:anywhere}
+.mail-contact details,.ok details{margin-top:12px;font-size:14px}
+.mail-contact summary,.ok summary{cursor:pointer;text-decoration:underline}
 .mail-providers{display:flex;flex-wrap:wrap;gap:8px}
 .direct .mail-providers a,.ok .mail-providers a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
 .k2 .ok .mail-providers a{border-color:#8bc9a5;color:#065F46}
@@ -447,7 +448,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
 <p class="lead" style="margin-top:18px">Businesses, associations, partners, investors or press: prepare an email and I will reply personally.</p>
 <div class="me2"><img alt="Ignacio Santillán" height="84" src="/src/rebrand/img/ignacio.webp" width="84"/><div><b>Ignacio Santillán</b><span>CEO and founder of Zenloth</span></div></div>
 <div class="direct">
-<div class="mail-contact"><b>nacho@zenloth.tech</b><p>Choose your email service</p><div class="mail-providers"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Gmail</a><a href="https://outlook.office.com/mail/deeplink/compose?to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Outlook</a><a href="mailto:nacho@zenloth.tech">Email app</a></div></div>
+<div class="mail-contact"><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Email</span></a><details><summary>Email app did not open?</summary><div class="mail-providers"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Gmail</a><a href="https://outlook.office.com/mail/deeplink/compose?to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Outlook</a></div></details></div>
 <a href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20vi%20la%20p%C3%A1gina%20de%20Zenloth%20y%20me%20gustar%C3%ADa%20conversar">+506 6004-1906 <span>WhatsApp</span></a>
 </div>
 </div>
