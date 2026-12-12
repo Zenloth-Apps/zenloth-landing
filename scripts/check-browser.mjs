@@ -33,6 +33,11 @@ try {
   assert.equal(page.url(),origin+'/');assert.deepEqual(errors,[]);await context.close();
  }
  // Browser language fallback, blocked storage, and existing English bookmarks.
+ // A legacy info-page value may have been written without an explicit choice.
+ {
+  const context=await browser.newContext({locale:'en-US'});await context.addInitScript(()=>localStorage.setItem('zl_lang','es'));
+  const page=await context.newPage();await page.goto(origin+'/');assert.equal(await page.locator('html').getAttribute('lang'),'en','legacy automatic setting must not override browser language');await context.close();
+ }
  {
   const context=await browser.newContext({locale:'fr-FR'}),page=await context.newPage();await page.goto(origin+'/');assert.equal(await page.locator('html').getAttribute('lang'),'es');await context.close();
  }

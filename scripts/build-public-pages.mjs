@@ -84,7 +84,7 @@ for (const file of ['index.html', 'info.html']) {
       else {
         writeFileSync('index.html', serialize(makeSingleUrlLanding(spanishHome, doc)) + '\n');
         mkdirSync('en', { recursive: true });
-        const redirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${base}/"><script>try{localStorage.setItem('zl_lang','en')}catch(e){}location.replace('/'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=/"><title>Zenloth</title></head><body><a href="/">Continue to Zenloth</a></body></html>`;
+        const redirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${base}/"><script>try{localStorage.setItem('zenloth_landing_language','en')}catch(e){}location.replace('/'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=/"><title>Zenloth</title></head><body><a href="/">Continue to Zenloth</a></body></html>`;
         writeFileSync('en/index.html',redirect + '\n'); routes.push(base + '/');
       }
     } else {

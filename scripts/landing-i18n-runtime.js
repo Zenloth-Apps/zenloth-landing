@@ -1,7 +1,7 @@
 // The URL stays the same; the stored preference overrides browser language.
 (() => {
   const content = JSON.parse(document.getElementById('landing-translations').textContent);
-  const key = 'zl_lang';
+  const key = 'zenloth_landing_language';
   let saved;
   try { saved = localStorage.getItem(key); } catch (_) { /* Storage may be disabled. */ }
   const preferred = (navigator.languages?.length ? navigator.languages : [navigator.language || ''])
