@@ -8,14 +8,14 @@ import { evaluateResults } from './performance-results.mjs';
 import { startPreview } from './performance-preview.mjs';
 
 function reports(score=0.90) {
-  return policy.profiles.flatMap(profile=>policy.routes.flatMap(route=>Array.from({length:policy.runs},(_,index)=>({
-    profile,route,run:index+1,lhr:{finalDisplayedUrl:'http://127.0.0.1:43210'+route,categories:{performance:{score}},
+  return policy.profiles.flatMap(profile=>policy.scenarios.flatMap(({route,locale,language})=>Array.from({length:policy.runs},(_,index)=>({
+    profile,route,locale,run:index+1,preferences:{browserLanguage:locale,pageLanguage:language},lhr:{finalDisplayedUrl:'http://127.0.0.1:43210'+route,categories:{performance:{score}},
       configSettings:{formFactor:profile,throttlingMethod:'simulate',disableStorageReset:false}},
   }))));
 }
-test('policy audits four routes with three cold mobile and desktop runs',()=>{
+test('policy audits four language scenarios with three cold mobile and desktop runs',()=>{
   assert.equal(policy.minimumScore,0.90);assert.equal(policy.runs,3);assert.equal(reports().length,24);
-  assert.deepEqual(policy.profiles,['mobile','desktop']);assert.deepEqual(policy.routes,['/','/en/','/info.html','/en/info.html']);
+  assert.deepEqual(policy.profiles,['mobile','desktop']);assert.deepEqual(policy.scenarios,[{route:'/',locale:'es-CR',language:'es'},{route:'/',locale:'en-US',language:'en'},{route:'/info.html',locale:'es-CR',language:'es'},{route:'/en/info.html',locale:'en-US',language:'en'}]);
   assert.equal(policy.settings.throttlingMethod,'simulate');assert.equal(policy.settings.disableStorageReset,false);
 });
 test('threshold uses each route/profile median without rounding',()=>{
@@ -30,7 +30,7 @@ test('missing, duplicate, errored and invalid measurements fail closed',()=>{
     r=>{r[0].lhr.runtimeError={code:'NO_FCP'};},r=>{delete r[0].lhr;},
     r=>{r[0].lhr.finalDisplayedUrl='http://127.0.0.1:43210/404';},r=>{r[0].lhr.finalDisplayedUrl='https://zenloth.tech/';},
     r=>{r[0].lhr.configSettings.formFactor='desktop';},r=>{r[0].lhr.configSettings.disableStorageReset=true;},
-    r=>{r[0].lhr.configSettings.throttlingMethod='provided';}]) {const data=reports(1);mutate(data);assert.equal(evaluateResults(data).passed,false);}
+    r=>{r[0].lhr.configSettings.throttlingMethod='provided';},r=>{r[0].preferences.pageLanguage='en';},r=>{r[0].preferences.browserLanguage='en-US';}]) {const data=reports(1);mutate(data);assert.equal(evaluateResults(data).passed,false);}
   assert.equal(evaluateResults([]).passed,false);
 });
 test('preview serves real routes and compressed files while rejecting missing and escaped assets',async()=>{

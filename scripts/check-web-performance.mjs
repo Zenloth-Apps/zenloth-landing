@@ -41,7 +41,7 @@ try {
   await cp(resolve(root,'src'),resolve(exportDir,'src'),{recursive:true});
   preview=await startPreview(exportDir);
   // A blank page or broken local asset can otherwise receive an apparently good score.
-  for(const route of policy.routes) {
+  for(const {route} of policy.scenarios) {
     const response=await fetch(preview.origin+route);assert.equal(response.status,200,route);
     const doc=parse(await response.text()), nodes=[];
     const walk=(node)=>{nodes.push(node);for(const child of node.childNodes||[]) walk(child);};walk(doc);
@@ -58,25 +58,29 @@ try {
   ]);
   const chromePath=process.env.CHROME_PATH||(await install({browser:Browser.CHROME,buildId:PUPPETEER_REVISIONS.chrome,cacheDir:resolve(homedir(),'.cache','zenloth-performance')})).executablePath;
   await writeFile(resolve(output,'browser.json'),JSON.stringify({executablePath:chromePath,expectedRevision:PUPPETEER_REVISIONS.chrome},null,2));
-  chrome=await launcher.launch({chromePath,chromeFlags:['--headless=new','--no-sandbox'],logLevel:'silent'});
+  for(const locale of [...new Set(policy.scenarios.map(s=>s.locale))]) {
+  chrome=await launcher.launch({chromePath,chromeFlags:['--headless=new','--no-sandbox',`--accept-lang=${locale}`,`--lang=${locale}`],logLevel:'silent'});
   auditor=await connect({browserURL:`http://127.0.0.1:${chrome.port}`,defaultViewport:null});
-  for(const profile of policy.profiles) for(const route of policy.routes) for(let run=1;run<=policy.runs;run++) {
-    const name=`${profile}-${route==='/'?'home':route.replace(/^\//,'').replace(/\W+/g,'-')}-${run}`;
+  for(const profile of policy.profiles) for(const {route} of policy.scenarios.filter(s=>s.locale===locale)) for(let run=1;run<=policy.runs;run++) {
+    const name=`${profile}-${route==='/'?'home':route.replace(/^\//,'').replace(/\W+/g,'-')}-${locale}-${run}`;
     console.log(`Lighthouse ${name}`);
-    const page=await auditor.newPage();let result;
+    const page=await auditor.newPage();let result,preferences;
     try {
       await page.bringToFront();
       result=await lighthouse(preview.origin+route,{port:chrome.port,logLevel:'error',output:['html','json']},{
         ...(profile==='desktop'?desktop:{extends:'lighthouse:default'}),
         settings:{...(profile==='desktop'?desktop.settings:{}),...policy.settings},
       },page);
+      preferences=await page.evaluate(()=>({browserLanguage:navigator.language,pageLanguage:document.documentElement.lang}));
     } finally { await page.close(); }
     assert.ok(result?.lhr&&Array.isArray(result.report)&&result.report.length===2,'Lighthouse did not return complete reports.');
     await writeFile(resolve(output,name+'.html'),result.report[0]);await writeFile(resolve(output,name+'.json'),result.report[1]);
-    records.push({profile,route,run,lhr:result.lhr});
+    records.push({profile,route,locale,run,preferences,lhr:result.lhr});
     const score=result.lhr.categories?.performance?.score;
     console.log(`  Performance: ${Number.isFinite(score)?score*100:'unavailable'}`);
     assert.ok(!result.lhr.runtimeError&&Number.isFinite(score),result.lhr.runtimeError?.message||'Lighthouse could not measure performance.');
+  }
+  await auditor.disconnect();auditor=undefined;await chrome.kill();chrome=undefined;
   }
 } catch(error) {
   console.error(error);process.exitCode=1;await mkdir(output,{recursive:true});await writeFile(resolve(output,'error.txt'),error.stack||String(error));
@@ -84,8 +88,8 @@ try {
   await cleanup();
   const summary=evaluateResults(records);if(process.exitCode) summary.passed=false;
   await mkdir(output,{recursive:true});await writeFile(resolve(output,'summary.json'),JSON.stringify(summary,null,2));
-  const markdown=['## Lighthouse performance gate','',`Result: **${summary.passed?'PASS':'FAIL — do not merge'}**. Required median: >=90/100 for every route and profile.`,'',
-    '| Profile | Route | Median /100 |','| --- | --- | --- |',...summary.groups.map(g=>`| ${g.profile} | ${g.route} | ${g.median===null?'missing':g.median*100} |`),'',...summary.failures.map(f=>`- ${f}`),'','See the retained HTML/JSON reports and error.txt if present.',''].join('\n');
+  const markdown=['## Lighthouse performance gate','',`Result: **${summary.passed?'PASS':'FAIL — do not merge'}**. Required median: >=90/100 for every route, language and profile.`,'',
+    '| Profile | Route | Browser language | Median /100 |','| --- | --- | --- | --- |',...summary.groups.map(g=>`| ${g.profile} | ${g.route} | ${g.locale} | ${g.median===null?'missing':g.median*100} |`),'',...summary.failures.map(f=>`- ${f}`),'','See the retained HTML/JSON reports and error.txt if present.',''].join('\n');
   await writeFile(resolve(output,'summary.md'),markdown);if(process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,markdown);
   console.log(markdown);console.log(`Reports retained in ${output}`);if(!summary.passed) process.exitCode=1;
 }

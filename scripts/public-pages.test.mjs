@@ -6,7 +6,7 @@ import { renderStoreBadges } from './mobile-stores.mjs';
 import { createHash } from 'node:crypto';
 
 test('unpublished native stores are not advertised in any generated locale', () => {
- for (const file of ['index.html','info.html','en/index.html','en/info.html']) {
+ for (const file of ['index.html','info.html','en/info.html']) {
   const html=readFileSync(file,'utf8');
   assert.match(html,/data-store-badges/);
   assert.doesNotMatch(html,/href="https:\/\/(?:apps\.apple\.com|play\.google\.com)/);
@@ -29,17 +29,17 @@ test('enabled stores have original localized art and fixed destinations in Apple
   assert.equal(createHash('sha256').update(readFileSync('src/stores/'+asset.file)).digest('hex'),asset.sha256,'Vendor artwork must stay unmodified');
  }
 });
-for (const path of ['index.html','info.html','en/index.html','en/info.html']) test(path + ' public metadata and links', () => {
+for (const path of ['index.html','info.html','en/info.html']) test(path + ' public metadata and links', () => {
  const html=readFileSync(path,'utf8'), nodes=[];
  function visit(node){nodes.push(node);for(const child of node.childNodes||[])visit(child)} visit(parse(html));
  const attr=(node,name)=>node.attrs?.find((a)=>a.name===name)?.value;
  assert.equal(nodes.find((node)=>node.tagName==='html').attrs.find((a)=>a.name==='lang').value,path.startsWith('en/')?'en':'es');
  assert.equal(nodes.filter((node)=>node.tagName==='link'&&attr(node,'rel')==='canonical').length,1);
- assert.equal(nodes.filter((node)=>node.tagName==='link'&&attr(node,'rel')==='alternate').length,3);
+ assert.equal(nodes.filter((node)=>node.tagName==='link'&&attr(node,'rel')==='alternate').length,path==='index.html'?0:3);
  assert.ok(nodes.filter((node)=>node.tagName==='a').every((node)=>attr(node,'href')), 'Every anchor has an actual destination');
  if(path.startsWith('en/')) {
   const internal = nodes.filter(node=>node.tagName==='a'&&!/^lang[23]?$/.test(attr(node,'id')||'')&&/^\/(?:en\/)?(?:info\.html|$)/.test(attr(node,'href')||''));
-  assert.ok(internal.every(node=>attr(node,'href').startsWith('/en/')), 'English internal document/home links preserve locale');
+  assert.ok(internal.every(node=>attr(node,'href').startsWith('/en/') || attr(node,'href').startsWith('/#') || attr(node,'href')==='/'), 'English information links preserve locale and home uses one URL');
  }
  assert.ok(nodes.some((node)=>node.tagName==='main'));
  assert.ok(nodes.some((node)=>node.tagName==='h1'));
@@ -66,10 +66,13 @@ test('dev export uses same-environment locale links and excludes stale crawl art
  assert.equal(existsSync('dist/sitemap.xml'),false);
  for(const file of ['index.html','info.html','en/index.html','en/info.html']){
   const html=readFileSync('dist/'+file,'utf8');assert.match(html,/name="robots" content="noindex,nofollow"/);
-  assert.doesNotMatch(html,/href="https:\/\/zenloth\.tech(?:["/])/);
-  const appHome='https://d3cpf76wsm49vw.cloudfront.net'+(file.startsWith('en/')?'/':'/es');
-  assert.ok(html.includes('href="'+appHome+'"'));
+  assert.doesNotMatch(html,/https:\/\/zenloth\.tech(?:["/])/);
+  if(file!=='en/index.html') {
+   const appHome='https://d3cpf76wsm49vw.cloudfront.net'+(file.startsWith('en/')?'/':'/es');
+   assert.ok(html.includes('href="'+appHome+'"'));
+  }
  }
+ assert.ok(readFileSync('dist/index.html','utf8').includes('https://d3cpf76wsm49vw.cloudfront.net/'), 'English dynamic links stay in preview');
  assert.match(readFileSync('dist/robots.txt','utf8'),/Disallow: \//);
 });
 
@@ -84,9 +87,10 @@ test('public document generation is repeatable', async () => {
 });
 
 test('both landing locales use the new design and all local rebrand assets exist in preview', () => {
- for (const [file,lang] of [['index.html','es'],['en/index.html','en']]) {
+ for (const file of ['index.html']) {
   const html=readFileSync(file,'utf8');
-  assert.match(html,lang==='es'?/Una misión, cuatro formas de llegar/:/One mission, four ways to reach people/);
+  assert.match(html,/Una misión, cuatro formas de llegar/);
+  assert.match(html,/One mission, four ways to reach people/);
   const doc=parse(html), nodes=[];
   function visit(node){nodes.push(node);for(const child of node.childNodes||[])visit(child)} visit(doc);
   for(const node of nodes){
@@ -101,7 +105,7 @@ test('both landing locales use the new design and all local rebrand assets exist
 });
 
 test('page typography and icons load from bundled assets in the preview export', () => {
- for (const file of ['index.html','en/index.html','info.html','en/info.html']) {
+ for (const file of ['index.html','info.html','en/info.html']) {
   const html=readFileSync(file,'utf8');
   assert.doesNotMatch(html,/fonts\.googleapis\.com|cdn\.jsdelivr\.net\/npm\/@tabler\/icons-webfont/);
   const fonts=[...html.matchAll(/url\(['"]?(\/src\/fonts\/[^'"\)]+)['"]?\)/g)].map(m=>m[1]);
@@ -109,4 +113,25 @@ test('page typography and icons load from bundled assets in the preview export',
   for(const font of fonts) assert.ok(existsSync('dist'+font),`${file}: missing preview font ${font}`);
   if(file.includes('info.html')) assert.ok(fonts.includes('/src/fonts/tabler-icons-subset.ttf'));
  }
+});
+
+
+test('the old English home redirects to the single landing URL', () => {
+ const html=readFileSync('en/index.html','utf8');
+ assert.match(html,/location\.replace\('\/'\+location\.search\+location\.hash\)/);
+ assert.match(html,/localStorage\.setItem\('zenloth_landing_language','en'\)/);
+ assert.doesNotMatch(readFileSync('sitemap.xml','utf8'),/<loc>https:\/\/info\.zenloth\.tech\/en\/<\/loc>/);
+});
+
+test('translation entries match the actual Spanish DOM without mutating form controls', () => {
+ const nodes=[];function walk(n){nodes.push(n);for(const c of n.childNodes||[])walk(c)}walk(parse(readFileSync('index.html','utf8')));
+ const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
+ const data=JSON.parse(nodes.find(n=>attr(n,'id')==='landing-translations').childNodes[0].value);
+ assert.ok(data.entries.length>100);
+ for(const entry of data.entries) {
+  const node=nodes.find(n=>attr(n,'data-landing-i18n')===entry.id);assert.ok(node);
+  for(const change of entry.text)assert.equal(node.childNodes[change.index]?.value,change.es);
+  for(const [name,value] of Object.entries(entry.attrs)){assert.ok(!['value','name','id'].includes(name));assert.equal(attr(node,name),value.es);}
+ }
+ for(const id of ['lang','lang2'])assert.equal(attr(nodes.find(n=>attr(n,'id')===id),'href'),'/');
 });

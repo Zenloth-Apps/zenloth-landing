@@ -3,8 +3,10 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse, parseFragment, serialize } from 'parse5';
 import { renderStoreBadges } from './mobile-stores.mjs';
+import { makeSingleUrlLanding } from './landing-i18n-build.mjs';
 const base = 'https://info.zenloth.tech';
 const routes = [];
+let spanishHome;
 function walk(node, fn) { fn(node); for (const child of [...node.childNodes || []]) walk(child, fn); }
 function attribute(node, name, value) {
   const found = node.attrs.find((attr) => attr.name === name);
@@ -18,12 +20,12 @@ function fragment(html, parent) {
 }
 for (const file of ['index.html', 'info.html']) {
   for (const lang of ['es', 'en']) {
-    const sourceFile = file === 'index.html' && lang === 'en' ? 'templates/index.en.html' : file;
+    const sourceFile = file === 'index.html' ? `templates/index.${lang}.html` : file;
     const source = readFileSync(sourceFile, 'utf8').replaceAll("'src/", "'/src/");
     const doc = parse(source); let head;
-    const path = `${lang === 'en' ? '/en/' : '/'}${file === 'index.html' ? '' : file}`;
+    const path = file === 'index.html' ? '/' : `${lang === 'en' ? '/en/' : '/'}${file}`;
     const esPath = file === 'index.html' ? '/' : '/info.html';
-    const enPath = '/en' + esPath;
+    const enPath = file === 'index.html' ? '/' : '/en' + esPath;
     const title = file === 'index.html'
       ? lang === 'es' ? 'Zenloth — Bienestar financiero' : 'Zenloth — Financial well-being'
       : lang === 'es' ? 'Zenloth — Centro de información' : 'Zenloth — Information center';
@@ -45,12 +47,12 @@ for (const file of ['index.html', 'info.html']) {
         if (['src','data-bg','data-src'].includes(attr.name) && attr.value.startsWith('src/')) attr.value = '/' + attr.value;
         if (attr.name === 'href') {
           const internal = attr.value.match(/^(?:\.\/|\/)?(?:en\/)?(index|info)\.html(#[\s\S]*)?$/);
-          if (internal) attr.value = (lang === 'en' ? '/en/' : '/') + (internal[1] === 'index' ? '' : 'info.html') + (internal[2] || '');
-          else if (['/', '/en/'].includes(attr.value)) attr.value = lang === 'en' ? '/en/' : '/';
+          if (internal) attr.value = (internal[1] === 'index' ? '/' : (lang === 'en' ? '/en/info.html' : '/info.html')) + (internal[2] || '');
+          else if (['/', '/en/'].includes(attr.value)) attr.value = '/';
         }
       }
       if (/^lang[23]?$/.test(attribute(node, 'id') || '')) {
-        attribute(node, 'href', lang === 'es' ? enPath : esPath);
+        attribute(node, 'href', file === 'index.html' ? '/' : (lang === 'es' ? enPath : esPath));
         attribute(node, 'lang', lang === 'es' ? 'en' : 'es');
         attribute(node, 'hreflang', lang === 'es' ? 'en' : 'es');
         node.childNodes = fragment(lang === 'es' ? 'EN' : 'ES', node);
@@ -68,7 +70,7 @@ for (const file of ['index.html', 'info.html']) {
     });
     const image = base + '/src/story/05_walk_black_clean-lg.jpg';
     const metadata = `<title>${title}</title><meta name="description" content="${description}">
-<link rel="canonical" href="${base + path}"><link rel="alternate" hreflang="es" href="${base + esPath}"><link rel="alternate" hreflang="en" href="${base + enPath}"><link rel="alternate" hreflang="x-default" href="${base + esPath}">
+<link rel="canonical" href="${base + path}">${file === 'index.html' ? '' : `<link rel="alternate" hreflang="es" href="${base + esPath}"><link rel="alternate" hreflang="en" href="${base + enPath}"><link rel="alternate" hreflang="x-default" href="${base + esPath}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Zenloth"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${base + path}"><meta property="og:locale" content="${lang === 'es' ? 'es_CR' : 'en_US'}"><meta property="og:image" content="${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${image}">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':'WebSite',name:'Zenloth',url:base + '/',inLanguage:['es','en']})}</script>`;
@@ -77,12 +79,22 @@ for (const file of ['index.html', 'info.html']) {
       const tail = node.tagName === 'body' && node.childNodes.at(-1);
       if (tail?.nodeName === '#text' && !tail.value.trim()) tail.value = '\n';
     });
-    const target = lang === 'en' ? 'en/' + file : file;
-    if (lang === 'en') mkdirSync('en', { recursive: true });
-    writeFileSync(target, serialize(doc) + '\n'); routes.push(base + path);
+    if (file === 'index.html') {
+      if (lang === 'es') spanishHome = doc;
+      else {
+        writeFileSync('index.html', serialize(makeSingleUrlLanding(spanishHome, doc)) + '\n');
+        mkdirSync('en', { recursive: true });
+        const redirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${base}/"><script>try{localStorage.setItem('zenloth_landing_language','en')}catch(e){}location.replace('/'+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=/"><title>Zenloth</title></head><body><a href="/">Continue to Zenloth</a></body></html>`;
+        writeFileSync('en/index.html',redirect + '\n'); routes.push(base + '/');
+      }
+    } else {
+      const target = lang === 'en' ? 'en/' + file : file;
+      if (lang === 'en') mkdirSync('en', { recursive: true });
+      writeFileSync(target, serialize(doc) + '\n'); routes.push(base + path);
+    }
   }
 }
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>\n`);
 writeFileSync('release.json', JSON.stringify({ revision: execFileSync('git', ['rev-parse', 'HEAD'], {encoding:'utf8'}).trim() }) + '\n');
-console.log('Prepared four public documents with explicit locale URLs and crawler metadata.');
+console.log('Prepared the single-URL landing, legacy redirect, and information pages.');
