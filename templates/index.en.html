@@ -189,6 +189,13 @@ textarea{min-height:120px;resize:vertical}
 .direct{display:grid;gap:10px}
 .direct a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
 .direct a span{color:var(--mut);font-weight:500;font-size:14px}
+.mail-contact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mail-contact b{display:block;overflow-wrap:anywhere}
+.mail-contact p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.mail-providers{display:flex;flex-wrap:wrap;gap:8px}
+.direct .mail-providers a,.ok .mail-providers a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
+.k2 .ok .mail-providers a{border-color:#8bc9a5;color:#065F46}
+.ok .mail-providers{margin-top:12px}
 .panel{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:block;cursor:pointer}
@@ -437,10 +444,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
 <section class="band" id="contacto"><div class="wrap ceo">
 <div>
 <h2>Let’s talk directly</h2>
-<p class="lead" style="margin-top:18px">Businesses, associations, partners, investors or press: send me an email and I will reply personally.</p>
+<p class="lead" style="margin-top:18px">Businesses, associations, partners, investors or press: prepare an email and I will reply personally.</p>
 <div class="me2"><img alt="Ignacio Santillán" height="84" src="/src/rebrand/img/ignacio.webp" width="84"/><div><b>Ignacio Santillán</b><span>CEO and founder of Zenloth</span></div></div>
 <div class="direct">
-<a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Email</span></a>
+<div class="mail-contact"><b>nacho@zenloth.tech</b><p>Choose your email service</p><div class="mail-providers"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Gmail</a><a href="https://outlook.office.com/mail/deeplink/compose?to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Outlook</a><a href="mailto:nacho@zenloth.tech">Email app</a></div></div>
 <a href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20vi%20la%20p%C3%A1gina%20de%20Zenloth%20y%20me%20gustar%C3%ADa%20conversar">+506 6004-1906 <span>WhatsApp</span></a>
 </div>
 </div>
@@ -466,7 +473,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
 </div>
 <label>Message<textarea id="c-msg" name="mensaje" placeholder="Briefly tell me what you have in mind" required=""></textarea></label>
 <p class="err" role="alert"></p>
-<button class="btn b1" type="submit">Email Ignacio</button>
+<button class="btn b1" type="submit">Prepare email</button>
 <div aria-live="polite" class="ok"></div>
 </form>
 </div>
@@ -519,7 +526,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
 <div><img alt="Zenloth" src="/src/rebrand/img/logo-zenloth-white.png" style="height:28px;width:auto"/><p style="color:var(--mut);margin-top:14px;font-size:15px;max-width:320px">Financial well-being is a right, not a privilege.</p></div>
 <div><h4>Solutions</h4><ul><li><a href="#soluciones">Individuals</a></li><li><a href="#soluciones">Businesses</a></li><li><a href="#soluciones">Associations</a></li><li><a href="#soluciones">Ecosystem</a></li></ul></div>
 <div><h4>Coming soon</h4><ul><li><a href="#proximamente">Zenny for children</a></li><li><a href="#proximamente">Zenloth Business</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech</a></li><li><a href="https://wa.me/50660041906">WhatsApp</a></li><li><a href="https://zenloth.tech/es">Open the app</a></li><li><a href="#inversionistas">Investors</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="#contacto">nacho@zenloth.tech</a></li><li><a href="https://wa.me/50660041906">WhatsApp</a></li><li><a href="https://zenloth.tech/es">Open the app</a></li><li><a href="#inversionistas">Investors</a></li></ul></div>
 </div>
 <div class="legal"><a href="/" hreflang="es" id="lang" lang="es">Español</a><a href="/info.html">Information center and legal documents</a><span>© 2026 Zenloth · Made in Costa Rica</span><span>Your data is encrypted and never sold.</span></div>
 </div></footer>
