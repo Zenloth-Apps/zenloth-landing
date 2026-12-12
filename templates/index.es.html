@@ -176,14 +176,13 @@ textarea{min-height:120px;resize:vertical}
 .direct{display:grid;gap:10px}
 .direct a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
 .direct a span{color:var(--mut);font-weight:500;font-size:14px}
-.mail-contact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.mail-contact>a{padding:0;background:none;border:0;overflow-wrap:anywhere}
-.mail-contact details,.ok details{margin-top:12px;font-size:14px}
-.mail-contact summary,.ok summary{cursor:pointer;text-decoration:underline}
-.mail-providers{display:flex;flex-wrap:wrap;gap:8px}
-.direct .mail-providers a,.ok .mail-providers a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
-.k2 .ok .mail-providers a{border-color:#8bc9a5;color:#065F46}
-.ok .mail-providers{margin-top:12px}
+.mail-contact{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mail-contact>a{flex:1;min-width:0;padding:0;background:none;border:0;overflow-wrap:anywhere}
+.copy-email{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;cursor:pointer}
+.copy-email svg{width:20px;height:20px}
+.copy-email:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+.copy-status{flex-basis:100%;font-size:14px}
+.ok .copy-email{margin-top:8px}
 .panel{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:block;cursor:pointer}
@@ -448,7 +447,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
   <p class="lead" style="margin-top:18px">Empresas, asociaciones, aliados, inversionistas o prensa: prepará un correo y te respondo personalmente.</p>
   <div class="me2"><img src="/src/rebrand/img/ignacio.webp" alt="Ignacio Santillán" width="84" height="84"><div><b>Ignacio Santillán</b><span>CEO y fundador de Zenloth</span></div></div>
   <div class="direct">
-   <div class="mail-contact"><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Correo</span></a><details><summary>¿No se abrió tu correo?</summary><div class="mail-providers"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Gmail</a><a href="https://outlook.office.com/mail/deeplink/compose?to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Outlook</a></div></details></div>
+   <div class="mail-contact"><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Correo</span></a></div>
    <a href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20vi%20la%20p%C3%A1gina%20de%20Zenloth%20y%20me%20gustar%C3%ADa%20conversar">+506 6004-1906 <span>WhatsApp</span></a>
   </div>
  </div>
@@ -633,44 +632,54 @@ const buildMail = (form, d) => {
   return {subject: 'Interés en la ronda de Zenloth · ' + who, body: lines.join('\n')};
 };
 
-// An external mail app cannot report reliably whether it opened; offer manual alternatives.
-const draftMessages = new Map();
-function showDraftOptions(container, message, expanded = false) {
+// Browsers cannot tell whether the external app opened. Reveal a copy option after an attempt.
+const draftContainers = new Set();
+function localizeCopyControl(container) {
   const english = document.documentElement.lang === 'en';
-  const gmail = new URL('https://mail.google.com/mail/');
-  gmail.search = new URLSearchParams({view:'cm',fs:'1',to:TO,su:message.subject,body:message.body}).toString().replace(/\+/g,'%20');
-  const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
-  outlook.search = new URLSearchParams({to:TO,subject:message.subject,body:message.body}).toString().replace(/\+/g,'%20');
-  const native = 'mailto:' + TO + '?subject=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
-  const prompt = document.createElement('p');
-  prompt.textContent = english ? 'Finish and send the message in your email app.' : 'Terminá y enviá el mensaje desde tu app de correo.';
-  const details = document.createElement('details'); details.open = expanded;
-  const summary = document.createElement('summary');
-  summary.textContent = english ? 'Email app did not open?' : '¿No se abrió tu correo?';
-  const options = document.createElement('div'); options.className = 'mail-providers';
-  for (const [label, href, external] of [['Gmail',gmail.href,true],['Outlook',outlook.href,true],[english?'Email app':'App de correo',native,false]]) {
-    const link = document.createElement('a'); link.textContent = label; link.href = href;
-    if (external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-    options.append(link);
-  }
-  details.append(summary, options); container.replaceChildren(prompt,details); container.classList.add('on');
-  draftMessages.set(container,message);
+  const button = container.querySelector('.copy-email'), status = container.querySelector('.copy-status');
+  if (!button || !status) return;
+  const label = english ? 'Copy email address' : 'Copiar correo';
+  button.setAttribute('aria-label',label); button.title = label;
+  status.textContent = status.dataset.state === 'copied' ? (english ? 'Email copied.' : 'Correo copiado.') : status.dataset.state === 'error' ? (english ? 'Could not copy. Email: ' : 'No se pudo copiar. Correo: ') + TO : '';
 }
+function addCopyControl(container) {
+  if (container.querySelector('.copy-email')) return;
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'copy-email';
+  button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>';
+  const status = document.createElement('span'); status.className = 'copy-status'; status.setAttribute('role','status'); status.setAttribute('aria-live','polite');
+  button.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(TO); status.dataset.state = 'copied'; }
+    catch (_) { status.dataset.state = 'error'; }
+    localizeCopyControl(container);
+  });
+  container.append(button,status); localizeCopyControl(container);
+}
+function showCopyOption(container) {
+  const prompt = document.createElement('p');
+  prompt.textContent = document.documentElement.lang === 'en' ? 'Finish and send the message in your email app.' : 'Terminá y enviá el mensaje desde tu app de correo.';
+  container.replaceChildren(prompt); addCopyControl(container); container.classList.add('on'); draftContainers.add(container);
+}
+const directContact = document.querySelector('.mail-contact');
+directContact.querySelector('a').addEventListener('click', () => addCopyControl(directContact));
 document.addEventListener('landing-language-change', () => {
-  for (const [container,message] of draftMessages) showDraftOptions(container,message,container.querySelector('details')?.open);
+  for (const container of draftContainers) {
+    container.querySelector('p').textContent = document.documentElement.lang === 'en' ? 'Finish and send the message in your email app.' : 'Terminá y enviá el mensaje desde tu app de correo.';
+    localizeCopyControl(container);
+  }
+  localizeCopyControl(directContact);
 });
 
 document.querySelectorAll('form[data-form]').forEach(form => {
   form.addEventListener('input', () => {
     const container = form.querySelector('.ok');
-    if (draftMessages.delete(container)) { container.replaceChildren(); container.classList.remove('on'); }
+    if (draftContainers.delete(container)) { container.replaceChildren(); container.classList.remove('on'); }
   });
 });
 
 document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
   const err = f.querySelector('.err'), ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
-  err.textContent = ''; ok.classList.remove('on'); draftMessages.delete(ok); ok.replaceChildren();
+  err.textContent = ''; ok.classList.remove('on'); draftContainers.delete(ok); ok.replaceChildren();
   const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
   if (bad) { err.textContent = document.documentElement.lang === 'en' ? (bad.type === 'email' ? 'Check your email address.' : 'Complete the required fields.') : (bad.type === 'email' ? 'Revisá el correo.' : 'Completá los campos marcados.'); bad.focus(); return; }
   const data = Object.fromEntries(new FormData(f));
@@ -685,8 +694,8 @@ document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('su
       ok.innerHTML = '<b>¡Listo, ' + esc(data.nombre.split(' ')[0]) + '!</b> Recibimos tu mensaje y te escribimos pronto.';
       ok.classList.add('on'); f.reset();
     } catch (x) {
-      err.textContent = document.documentElement.lang === 'en' ? 'We could not send the message. Open a draft instead.' : 'No pudimos enviar el mensaje. Podés abrir un borrador.';
-      showDraftOptions(ok,buildMail(f.dataset.form,data),true);
+      err.textContent = document.documentElement.lang === 'en' ? 'We could not send the message. You can copy the email address.' : 'No pudimos enviar el mensaje. Podés copiar el correo.';
+      showCopyOption(ok);
     }
     btn.disabled = false; btn.textContent = t;
     return;
@@ -698,7 +707,7 @@ document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('su
   const link = document.createElement('a');
   link.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
   link.hidden = true; document.body.append(link); link.click(); link.remove();
-  showDraftOptions(ok,message);
+  showCopyOption(ok);
 }));
 }
 </script>

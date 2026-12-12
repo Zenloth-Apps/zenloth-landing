@@ -17,7 +17,7 @@ try{
   if(width<=980){await page.locator('.mobile-nav summary').click();assert.equal(await page.locator('.mobile-nav a:visible').count(),5);await page.locator('.mobile-nav a[href="#contacto"]').click();assert.ok(page.url().endsWith('#contacto'));}
   await page.goto(origin+'/#inversionistas');assert.ok(await page.locator('#inversionistas').isVisible());
   await page.locator('#ir-nombre').fill('Test');await page.locator('#ir-correo').fill('test@example.invalid');await page.locator('#fi button[type=submit]').click();assert.ok(await page.locator('#dl').isVisible());assert.equal(await page.locator('#dlpdf').getAttribute('href'),'/src/rebrand/docs/Zenloth-Pitch-Deck-Angel.pdf');
-  await page.goto(origin+'/#proximamente');await page.locator('#wz-nombre').fill('Test');await page.locator('#wz-correo').fill('test@example.invalid');await page.locator('form[data-form="Lista de espera Zenny"] button').click();await page.locator('form[data-form="Lista de espera Zenny"] .ok summary').click();assert.ok(await page.locator('form[data-form="Lista de espera Zenny"] .ok a[href^="mailto:"]').isVisible());
+  await page.goto(origin+'/#proximamente');await page.locator('#wz-nombre').fill('Test');await page.locator('#wz-correo').fill('test@example.invalid');await page.locator('form[data-form="Lista de espera Zenny"] button').click();assert.ok(await page.locator('form[data-form="Lista de espera Zenny"] .ok .copy-email').isVisible());
   assert.deepEqual(errors,[]);await context.close();
  }
  console.log('PASS: 8 localized responsive states, navigation, investor download and email fallback.');
