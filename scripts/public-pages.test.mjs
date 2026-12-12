@@ -119,7 +119,7 @@ test('page typography and icons load from bundled assets in the preview export',
 test('the old English home redirects to the single landing URL', () => {
  const html=readFileSync('en/index.html','utf8');
  assert.match(html,/location\.replace\('\/'\+location\.search\+location\.hash\)/);
- assert.match(html,/localStorage\.setItem\('zl_lang','en'\)/);
+ assert.match(html,/localStorage\.setItem\('zenloth_landing_language','en'\)/);
  assert.doesNotMatch(readFileSync('sitemap.xml','utf8'),/<loc>https:\/\/info\.zenloth\.tech\/en\/<\/loc>/);
 });
 
