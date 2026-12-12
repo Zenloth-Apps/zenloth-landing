@@ -14,7 +14,7 @@ for(const file of ['index.html','info.html','en/index.html','en/info.html']){
  const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
  assert.equal(attr(nodes.find(n=>n.tagName==='html'),'lang'),file.startsWith('en/')?'en':'es');
  assert.ok(nodes.some(n=>n.tagName==='meta'&&attr(n,'name')==='robots'&&attr(n,'content')==='noindex,nofollow'));
- const path=file==='index.html'?'/':file==='en/index.html'?'/en/':'/'+file;
+ const path=['index.html','en/index.html'].includes(file)?'/':'/'+file;
  assert.equal(attr(nodes.find(n=>n.tagName==='link'&&attr(n,'rel')==='canonical'),'href'),release.landingOrigin+path);
  for(const n of nodes.filter(n=>n.tagName==='a')){
   const href=attr(n,'href')||'';

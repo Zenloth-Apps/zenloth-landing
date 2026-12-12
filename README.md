@@ -7,12 +7,15 @@ Listo para publicar. Funciona en computadora, iPad y celular automáticamente.
 
 | Archivo / carpeta | Qué es |
 |---|---|
-| `index.html` | Página principal (cinemática con scroll) |
+| `index.html` | Página principal generada en un solo URL |
+| `templates/index.es.html`, `templates/index.en.html` | Plantillas editables de la página principal |
 | `info.html` | Centro de información (lista de espera, seguridad, sobre nosotros…) |
 | `404.html` | Página de "no encontrado" con Zenny |
 | `src/` | Imágenes y videos (no separar de los `.html`) |
 | `.nojekyll` | Hace que GitHub Pages sirva todos los archivos tal cual |
 | `LEEME-DEPLOY.txt` | Instrucciones detipo paso a paso para publicar |
+
+La página principal usa el idioma del navegador y recuerda el idioma elegido manualmente; con JavaScript desactivado muestra español. Después de editar las plantillas, ejecutá `npm run build` para regenerar `index.html`. Las URL antiguas `/en/` redirigen a la página principal.
 
 ## Publicar en un dominio propio
 

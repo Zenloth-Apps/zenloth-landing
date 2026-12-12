@@ -11,7 +11,7 @@ if (environment === 'staging' && !/^https:\/\/d[a-z0-9]+\.cloudfront\.net$/.test
 rmSync('dist',{recursive:true,force:true});
 mkdirSync('dist/en',{recursive:true});
 for(const file of ['index.html','info.html','en/index.html','en/info.html']){
- const html=readFileSync(file,'utf8').replaceAll('https://info.zenloth.tech', landingOrigin).replace(/href="https:\/\/zenloth\.tech(?=["/?#])/g, 'href="'+frontendOrigin).replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');writeFileSync('dist/'+file,html);
+ const html=readFileSync(file,'utf8').replaceAll('https://info.zenloth.tech', landingOrigin).replaceAll('https://zenloth.tech', frontendOrigin).replace('</head>','<meta name="robots" content="noindex,nofollow"></head>');writeFileSync('dist/'+file,html);
 }
 cpSync('src','dist/src',{recursive:true});
 writeFileSync('dist/robots.txt','User-agent: *\nDisallow: /\n');
