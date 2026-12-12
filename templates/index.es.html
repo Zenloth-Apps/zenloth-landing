@@ -176,6 +176,13 @@ textarea{min-height:120px;resize:vertical}
 .direct{display:grid;gap:10px}
 .direct a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
 .direct a span{color:var(--mut);font-weight:500;font-size:14px}
+.mail-contact{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.mail-contact b{display:block;overflow-wrap:anywhere}
+.mail-contact p{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.mail-providers{display:flex;flex-wrap:wrap;gap:8px}
+.direct .mail-providers a,.ok .mail-providers a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid rgba(255,255,255,.24);border-radius:999px;text-decoration:none;font-size:14px;font-weight:700}
+.k2 .ok .mail-providers a{border-color:#8bc9a5;color:#065F46}
+.ok .mail-providers{margin-top:12px}
 .panel{padding:clamp(22px,3vw,34px);border-radius:28px;background:var(--card);border:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:block;cursor:pointer}
@@ -437,10 +444,10 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
 <section class="band" id="contacto"><div class="wrap ceo">
  <div>
   <h2>Hablemos directo</h2>
-  <p class="lead" style="margin-top:18px">Empresas, asociaciones, aliados, inversionistas o prensa: tu mensaje llega a mi correo y te respondo personalmente.</p>
+  <p class="lead" style="margin-top:18px">Empresas, asociaciones, aliados, inversionistas o prensa: prepará un correo y te respondo personalmente.</p>
   <div class="me2"><img src="/src/rebrand/img/ignacio.webp" alt="Ignacio Santillán" width="84" height="84"><div><b>Ignacio Santillán</b><span>CEO y fundador de Zenloth</span></div></div>
   <div class="direct">
-   <a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech <span>Correo</span></a>
+   <div class="mail-contact"><b>nacho@zenloth.tech</b><p>Elegí tu servicio de correo</p><div class="mail-providers"><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Gmail</a><a href="https://outlook.office.com/mail/deeplink/compose?to=nacho%40zenloth.tech" target="_blank" rel="noopener noreferrer">Outlook</a><a href="mailto:nacho@zenloth.tech">App de correo</a></div></div>
    <a href="https://wa.me/50660041906?text=Hola%20Ignacio%2C%20vi%20la%20p%C3%A1gina%20de%20Zenloth%20y%20me%20gustar%C3%ADa%20conversar">+506 6004-1906 <span>WhatsApp</span></a>
   </div>
  </div>
@@ -466,7 +473,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
    </div>
    <label>Mensaje<textarea name="mensaje" id="c-msg" required="" placeholder="Contame brevemente qué tenés en mente"></textarea></label>
    <p class="err" role="alert"></p>
-   <button class="btn b1" type="submit">Enviar a Ignacio</button>
+   <button class="btn b1" type="submit">Preparar correo</button>
    <div class="ok" aria-live="polite"></div>
   </form>
  </div>
@@ -522,7 +529,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--g);outline-offset:
   <div><img src="/src/rebrand/img/logo-zenloth-white.png" alt="Zenloth" style="height:28px;width:auto"><p style="color:var(--mut);margin-top:14px;font-size:15px;max-width:320px">El bienestar financiero es un derecho, no un privilegio.</p></div>
   <div><h4>Soluciones</h4><ul><li><a href="#soluciones">Personas</a></li><li><a href="#soluciones">Empresas</a></li><li><a href="#soluciones">Asociaciones</a></li><li><a href="#soluciones">Ecosistema</a></li></ul></div>
   <div><h4>Próximamente</h4><ul><li><a href="#proximamente">Zenny para niños</a></li><li><a href="#proximamente">Zenloth Business</a></li></ul></div>
-  <div><h4>Contacto</h4><ul><li><a href="mailto:nacho@zenloth.tech">nacho@zenloth.tech</a></li><li><a href="https://wa.me/50660041906">WhatsApp</a></li><li><a href="https://zenloth.tech/es">Ingresar a la app</a></li><li><a href="#inversionistas">Inversionistas</a></li></ul></div>
+  <div><h4>Contacto</h4><ul><li><a href="#contacto">nacho@zenloth.tech</a></li><li><a href="https://wa.me/50660041906">WhatsApp</a></li><li><a href="https://zenloth.tech/es">Ingresar a la app</a></li><li><a href="#inversionistas">Inversionistas</a></li></ul></div>
  </div>
  <div class="legal"><a id="lang" href="/en/" lang="en" hreflang="en">EN</a><a href="/info.html">Centro de información y documentos legales</a><span>© 2026 Zenloth · Hecho en Costa Rica</span><span>Tus datos están cifrados y nunca se venden.</span></div>
 </div></footer>
@@ -625,10 +632,41 @@ const buildMail = (form, d) => {
   return {subject: 'Interés en la ronda de Zenloth · ' + who, body: lines.join('\n')};
 };
 
+// Each option opens a draft only after the visitor chooses an email service.
+const draftMessages = new Map();
+function showDraftOptions(container, message) {
+  const english = document.documentElement.lang === 'en';
+  const gmail = new URL('https://mail.google.com/mail/');
+  gmail.search = new URLSearchParams({view:'cm',fs:'1',to:TO,su:message.subject,body:message.body}).toString().replace(/\+/g,'%20');
+  const outlook = new URL('https://outlook.office.com/mail/deeplink/compose');
+  outlook.search = new URLSearchParams({to:TO,subject:message.subject,body:message.body}).toString().replace(/\+/g,'%20');
+  const native = 'mailto:' + TO + '?subject=' + encodeURIComponent(message.subject) + '&body=' + encodeURIComponent(message.body);
+  const prompt = document.createElement('p');
+  prompt.textContent = english ? 'Choose an email service to open your draft. Send it from there.' : 'Elegí un servicio de correo para abrir tu borrador. Enviá el mensaje desde ahí.';
+  const options = document.createElement('div'); options.className = 'mail-providers';
+  for (const [label, href, external] of [['Gmail',gmail.href,true],['Outlook',outlook.href,true],[english?'Email app':'App de correo',native,false]]) {
+    const link = document.createElement('a'); link.textContent = label; link.href = href;
+    if (external) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    options.append(link);
+  }
+  container.replaceChildren(prompt,options); container.classList.add('on');
+  draftMessages.set(container,message);
+}
+document.addEventListener('landing-language-change', () => {
+  for (const [container,message] of draftMessages) showDraftOptions(container,message);
+});
+
+document.querySelectorAll('form[data-form]').forEach(form => {
+  form.addEventListener('input', () => {
+    const container = form.querySelector('.ok');
+    if (draftMessages.delete(container)) { container.replaceChildren(); container.classList.remove('on'); }
+  });
+});
+
 document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
   const err = f.querySelector('.err'), ok = f.querySelector('.ok'), btn = f.querySelector('button[type=submit]');
-  err.textContent = ''; ok.classList.remove('on');
+  err.textContent = ''; ok.classList.remove('on'); draftMessages.delete(ok); ok.replaceChildren();
   const bad = [...f.querySelectorAll('[required]')].find(i => !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value)));
   if (bad) { err.textContent = document.documentElement.lang === 'en' ? (bad.type === 'email' ? 'Check your email address.' : 'Complete the required fields.') : (bad.type === 'email' ? 'Revisá el correo.' : 'Completá los campos marcados.'); bad.focus(); return; }
   const data = Object.fromEntries(new FormData(f));
@@ -643,18 +681,16 @@ document.querySelectorAll('form[data-form]').forEach(f => f.addEventListener('su
       ok.innerHTML = '<b>¡Listo, ' + esc(data.nombre.split(' ')[0]) + '!</b> Recibimos tu mensaje y te escribimos pronto.';
       ok.classList.add('on'); f.reset();
     } catch (x) {
-      err.innerHTML = (document.documentElement.lang === 'en' ? 'We could not send it. Email us at ' : 'No pudimos enviarlo. Escribinos a ') + '<a href="mailto:' + TO + '">' + TO + '</a>.';
+      err.textContent = document.documentElement.lang === 'en' ? 'We could not send the message. Open a draft instead.' : 'No pudimos enviar el mensaje. Podés abrir un borrador.';
+      showDraftOptions(ok,buildMail(f.dataset.form,data));
     }
     btn.disabled = false; btn.textContent = t;
     return;
   }
   // Sin endpoint configurado: la descarga se libera igual, pero el correo del inversionista no se registra
   if (gate) { gate(); return; }
-  // Sin endpoint configurado: se prepara el correo para enviarlo desde la app de correo
-  const m = buildMail(f.dataset.form, data);
-  const href = 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
-  ok.innerHTML = document.documentElement.lang === 'en' ? 'Your message is ready. <a href="' + href + '">Open it in your email app</a> to send it to ' + TO + '.' : 'Tu mensaje está listo. <a href="' + href + '">Abrilo en tu correo</a> para enviarlo a ' + TO + '.';
-  ok.classList.add('on');
+  // Without a sending service, the visitor chooses where to open and send a draft.
+  showDraftOptions(ok,buildMail(f.dataset.form,data));
 }));
 }
 </script>

@@ -23,6 +23,7 @@
     for (const [selector, value] of Object.entries(content.metadata[language].tags)) {
       document.querySelector(selector)?.setAttribute('content', value);
     }
+    document.dispatchEvent(new Event('landing-language-change'));
   }
   apply(language);
   for (const id of ['lang', 'lang2']) {

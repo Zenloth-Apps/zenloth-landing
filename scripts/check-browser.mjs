@@ -22,11 +22,28 @@ try {
   assert.equal((await page.request.get(origin+'/src/rebrand/docs/Zenloth-Pitch-Deck-Angel.pdf')).status(),200);
   const switcher=page.locator('nav #lang2');assert.ok(await switcher.isVisible());assert.equal(await switcher.getAttribute('href'),'/');
   const bounds=await switcher.boundingBox();assert.ok(bounds.width>=44&&bounds.height>=44&&bounds.x>=0&&bounds.x+bounds.width<=width);
-  await page.locator('#c-nombre').fill('Test name');await page.evaluate(()=>{window.__landingTestMarker=true});
+  const direct=page.locator('#contacto .mail-contact a');assert.equal(await direct.count(),3);
+  assert.equal(new URL(await direct.nth(0).getAttribute('href')).hostname,'mail.google.com');
+  assert.equal(new URL(await direct.nth(1).getAttribute('href')).hostname,'outlook.office.com');
+  assert.equal(await direct.nth(2).getAttribute('href'),'mailto:nacho@zenloth.tech');
+  await page.locator('#c-nombre').fill('Test name');await page.locator('#c-correo').fill('test@example.invalid');
+  await page.locator('#c-msg').fill('Question & details + follow-up?');await page.locator('#fc button[type=submit]').click();
+  const drafts=page.locator('#fc .ok .mail-providers a');assert.equal(await drafts.count(),3);
+  for(const [index,host] of [[0,'mail.google.com'],[1,'outlook.office.com']]) {
+   const link=drafts.nth(index),url=new URL(await link.getAttribute('href'));assert.equal(url.hostname,host);
+   assert.equal(url.searchParams.get('to'),'nacho@zenloth.tech');assert.ok(url.searchParams.get('body').includes('Question & details + follow-up?'));
+   assert.ok(url.searchParams.get('body').includes('test@example.invalid'));assert.equal(await link.getAttribute('target'),'_blank');
+   assert.match(await link.getAttribute('rel'),/noopener/);
+  }
+  assert.match(await drafts.nth(2).getAttribute('href'),/^mailto:nacho@zenloth\.tech\?/);
+  await page.evaluate(()=>{window.__landingTestMarker=true});
   await switcher.focus();await page.keyboard.press('Enter');
   const other=language==='es'?'en':'es';assert.equal(page.url(),origin+'/');assert.equal(await page.locator('html').getAttribute('lang'),other);
   assert.equal(await page.evaluate(()=>window.__landingTestMarker),true,'switch does not navigate or reload');
   assert.equal(await page.locator('#c-nombre').inputValue(),'Test name','switch preserves form entries');
+  assert.match(await page.locator('#fc .ok p').innerText(),other==='en'?/Send it from there/i:/Enviá el mensaje desde ahí/i);
+  await page.locator('#c-msg').fill('Updated message');assert.equal(await page.locator('#fc .ok').isVisible(),false,'editing invalidates the old draft');
+  await page.locator('#fc button[type=submit]').click();assert.ok(new URL(await page.locator('#fc .ok .mail-providers a').first().getAttribute('href')).searchParams.get('body').includes('Updated message'));
   assert.match(await page.locator('#home h1').innerText(),other==='es'?/bienestar financiero/i:/financial well-being/i);
   await page.reload();assert.equal(await page.locator('html').getAttribute('lang'),other,'manual choice survives reload');
   await page.locator('footer #lang').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('html').getAttribute('lang'),language);
@@ -53,7 +70,9 @@ try {
   assert.equal((await page.goto(origin+path,{waitUntil:'load'})).status(),200);
   assert.equal(await page.locator('html').getAttribute('lang'),path.startsWith('/en/')?'en':'es');
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://info.zenloth.tech'+path);
-  await page.locator('h1:visible').first().waitFor();assert.deepEqual(errors,[]);await context.close();
+  await page.locator('h1:visible').first().waitFor();
+  if(path.includes('info.html'))assert.equal(await page.locator('#contacto .contact-row').getAttribute('href'),'/#contacto');
+  assert.deepEqual(errors,[]);await context.close();
  }
  assert.equal((await fetch(origin+'/not-a-real-page')).status,404);
  console.log('PASS: browser language, same-URL keyboard switch, saved preference, form preservation, legacy redirects and no-JavaScript fallback.');
